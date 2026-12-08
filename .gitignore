@@ -1,0 +1,50 @@
+# Gradle、Forge 和测试产物
+.gradle/
+.unimined/
+build/
+target/
+out/
+*.class
+*.jar
+!/gradle/wrapper/gradle-wrapper.jar
+*.zip
+
+# 本地游戏实例和运行日志
+run/
+runs/
+runClient/
+runServer/
+.minecraft/
+**/config/yytstaffmod/
+logs/
+crash-reports/
+*.log
+
+# 实际配置、设备私钥和信任证书
+.env
+.env.*
+!.env.example
+local.properties
+client.properties
+client.properties.*
+!/examples/client.properties.example
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+*.cer
+*.crt
+*.der
+*.pem
+*.bak
+
+# 开发机文件
+/TASK.md
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
