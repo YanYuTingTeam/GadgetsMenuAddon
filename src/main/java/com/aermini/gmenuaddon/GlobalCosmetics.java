@@ -47,6 +47,7 @@ final class GlobalCosmetics implements Listener {
     private static final class PendingLoad {
         AddonMenu menu;
         final Map<Integer, Runnable> buttons = new HashMap<>();
+        final Map<String, String> edits = new HashMap<>();
 
         void watch(AddonMenu shown, int slot, Runnable redraw) {
             if (menu != shown) {
@@ -102,7 +103,7 @@ final class GlobalCosmetics implements Listener {
     private YamlConfiguration messages;
     private Map<String, Map<String, Entry>> groups;
     // Store stable identifiers independently of this server's currently available definitions.
-    private final Map<UUID, CosmeticStateStore.Selection> wearing = new HashMap<>();
+    private final Map<UUID, Map<String, String>> wearing = new HashMap<>();
     private final Map<UUID, PendingLoad> loading = new HashMap<>();
     private BukkitTask particles;
     private int hatFrameTick;
@@ -160,7 +161,7 @@ final class GlobalCosmetics implements Listener {
         store.load(uuid).whenComplete((saved, failure) -> {
             try {
                 Bukkit.getScheduler().runTask(plugin, () -> {
-                    // A click, quit/rejoin or backend switch can supersede an outstanding read.
+                    // A reset, quit/rejoin or backend switch supersedes this read.
                     if (loading.get(uuid) != request) return;
                     if (failure != null) {
                         long now = System.currentTimeMillis();
@@ -172,7 +173,10 @@ final class GlobalCosmetics implements Listener {
                         return;
                     }
                     loading.remove(uuid);
-                    select(uuid, saved);
+                    // Keep clicks made while loading, including groups explicitly unequipped.
+                    Map<String, String> equipped = new HashMap<>(saved);
+                    request.edits.forEach((group, id) -> updateGroup(equipped, group, id));
+                    setWearing(uuid, equipped);
                     if (request.menu != null) {
                         Player player = Bukkit.getPlayer(uuid);
                         if (player != null && request.menu.isOpenFor(player)) {
@@ -187,12 +191,12 @@ final class GlobalCosmetics implements Listener {
         });
     }
 
-    private void select(UUID uuid, CosmeticStateStore.Selection choice) {
-        if (choice == null) {
+    private void setWearing(UUID uuid, Map<String, String> equipped) {
+        if (equipped.isEmpty()) {
             wearing.remove(uuid);
             stopIfEmpty();
         } else {
-            wearing.put(uuid, choice);
+            wearing.put(uuid, equipped);
             if (particles == null) {
                 hatFrameTick = 0;
                 particles = Bukkit.getScheduler().runTaskTimer(plugin, this::render, 1L, 1L);
@@ -200,11 +204,21 @@ final class GlobalCosmetics implements Listener {
         }
     }
 
-    private void change(UUID uuid, CosmeticStateStore.Selection choice) {
-        loading.remove(uuid);
-        select(uuid, choice);
-        String group = choice == null ? null : choice.group;
-        String id = choice == null ? null : choice.id;
+    private void changeGroup(UUID uuid, String group, String id) {
+        PendingLoad pending = loading.get(uuid);
+        if (pending != null) pending.edits.put(group, id);
+        Map<String, String> equipped = wearing.computeIfAbsent(uuid, ignored -> new HashMap<>());
+        updateGroup(equipped, group, id);
+        setWearing(uuid, equipped);
+        save(uuid, group, id);
+    }
+
+    private static void updateGroup(Map<String, String> equipped, String group, String id) {
+        if (id == null) equipped.remove(group);
+        else equipped.put(group, id);
+    }
+
+    private void save(UUID uuid, String group, String id) {
         store.save(uuid, group, id).whenComplete((unused, failure) -> {
             if (failure != null) plugin.getLogger().log(Level.SEVERE, "Could not save GLOBAL cosmetics for " + uuid, failure);
         });
@@ -340,23 +354,24 @@ final class GlobalCosmetics implements Listener {
         UUID uuid = player.getUniqueId();
         if (!player.hasPermission(entry.permission) || entry.visual == null) return;
         if (selected(uuid, entry)) {
-            reset(player);
+            changeGroup(uuid, entry.group, null);
             menu.closeIfOpen(player);
             return;
         }
-        change(uuid, new CosmeticStateStore.Selection(entry.group, entry.id));
+        changeGroup(uuid, entry.group, entry.id);
         GameMessages.send(messages, player, "use", entry.name, "");
         menu.closeIfOpen(player);
     }
 
     void reset(Player player) {
-        // Even a reset before load completes must clear the persisted selection.
-        change(player.getUniqueId(), null);
+        UUID uuid = player.getUniqueId();
+        loading.remove(uuid);
+        setWearing(uuid, Collections.emptyMap());
+        save(uuid, null, null);
     }
 
     private boolean selected(UUID uuid, Entry entry) {
-        CosmeticStateStore.Selection current = wearing.get(uuid);
-        return current != null && entry.group.equals(current.group) && entry.id.equals(current.id);
+        return entry.id.equals(wearing.getOrDefault(uuid, Collections.emptyMap()).get(entry.group));
     }
 
     private void cancel(Player player, AddonMenu menu) {
@@ -368,21 +383,23 @@ final class GlobalCosmetics implements Listener {
     private void render() {
         boolean drawHats = hatFrameTick == 0;
         hatFrameTick = (hatFrameTick + 1) % 4;
-        Iterator<Map.Entry<UUID, CosmeticStateStore.Selection>> iterator = wearing.entrySet().iterator();
+        Iterator<Map.Entry<UUID, Map<String, String>>> iterator = wearing.entrySet().iterator();
         while (iterator.hasNext()) {
-            Map.Entry<UUID, CosmeticStateStore.Selection> equipped = iterator.next();
+            Map.Entry<UUID, Map<String, String>> equipped = iterator.next();
             Player owner = Bukkit.getPlayer(equipped.getKey());
             if (owner == null) {
                 iterator.remove();
                 continue;
             }
-            CosmeticStateStore.Selection selection = equipped.getValue();
-            Entry entry = groups.getOrDefault(selection.group, Collections.emptyMap()).get(selection.id);
-            if (entry == null || entry.visual == null || owner.isDead()) continue;
-            if (entry.visual == Visual.SANTA_HAT && !drawHats) continue;
-            if (!owner.hasPermission(entry.permission)) continue;
-            if (entry.visual == Visual.SANTA_HAT) drawSantaHat(owner);
-            else drawGravityRunes(owner);
+            if (owner.isDead()) continue;
+            for (Map.Entry<String, String> slot : equipped.getValue().entrySet()) {
+                Entry entry = groups.getOrDefault(slot.getKey(), Collections.emptyMap()).get(slot.getValue());
+                if (entry == null || entry.visual == null) continue;
+                if (entry.visual == Visual.SANTA_HAT && !drawHats) continue;
+                if (!owner.hasPermission(entry.permission)) continue;
+                if (entry.visual == Visual.SANTA_HAT) drawSantaHat(owner);
+                else drawGravityRunes(owner);
+            }
         }
         stopIfEmpty();
     }
@@ -403,7 +420,7 @@ final class GlobalCosmetics implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
         loading.remove(uuid);
-        select(uuid, null);
+        setWearing(uuid, Collections.emptyMap());
     }
 
     void shutdown() {

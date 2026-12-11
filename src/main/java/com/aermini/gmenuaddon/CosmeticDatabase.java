@@ -14,6 +14,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 final class CosmeticDatabase {
     static final String TABLE = "gma_global_selection";
+    static final String GROUP_TABLE = "gma_global_group_selection";
     final Path sqlite;
     final String url;
     final String identity;
@@ -81,11 +82,17 @@ final class CosmeticDatabase {
         config.addDataSourceProperty("url", url);
         HikariDataSource pool = new HikariDataSource(config);
         try (Connection connection = pool.getConnection(); Statement sql = connection.createStatement()) {
+            // The original per-player row represents a full replacement, including legacy equips.
+            String engine = sqlite == null ? " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4" : "";
             sql.executeUpdate("CREATE TABLE IF NOT EXISTS " + TABLE + " (player_uuid VARCHAR(36) PRIMARY KEY,"
-                    + " revision VARCHAR(64) NOT NULL, group_key VARCHAR(255), cosmetic_id VARCHAR(255))"
-                    + (sqlite == null ? " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4" : ""));
+                    + " revision VARCHAR(64) NOT NULL, group_key VARCHAR(255), cosmetic_id VARCHAR(255))" + engine);
+            String groupType = sqlite == null ? "VARCHAR(255) COLLATE utf8mb4_bin" : "VARCHAR(255)";
+            sql.executeUpdate("CREATE TABLE IF NOT EXISTS " + GROUP_TABLE + " (player_uuid VARCHAR(36) NOT NULL,"
+                    + " group_key " + groupType + " NOT NULL, cosmetic_id VARCHAR(255), revision VARCHAR(64) NOT NULL,"
+                    + " PRIMARY KEY (player_uuid,group_key))" + engine);
             // Detect a pre-existing, incompatible table before replacing a live pool.
             sql.executeQuery("SELECT player_uuid,revision,group_key,cosmetic_id FROM " + TABLE + " WHERE 1=0").close();
+            sql.executeQuery("SELECT player_uuid,revision,group_key,cosmetic_id FROM " + GROUP_TABLE + " WHERE 1=0").close();
             return pool;
         } catch (SQLException | RuntimeException e) {
             pool.close();

@@ -31,16 +31,6 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 final class CosmeticStateStore implements AutoCloseable {
-    static final class Selection {
-        final String group;
-        final String id;
-
-        Selection(String group, String id) {
-            this.group = group;
-            this.id = id;
-        }
-    }
-
     private static final long RETRY_MILLIS = 5000;
     private final Path folder;
     private final Logger log;
@@ -71,21 +61,31 @@ final class CosmeticStateStore implements AutoCloseable {
         }, 0, RETRY_MILLIS, TimeUnit.MILLISECONDS);
     }
 
-    CompletableFuture<Selection> load(UUID player) {
+    CompletableFuture<Map<String, String>> load(UUID player) {
         return submit(() -> {
             active.recover();
-            if (active.pending.containsKey(player)) active.flush();
-            Change pending = active.pending.get(player);
-            if (pending != null) return pending.value;
+            active.flush();
+            // Read both tables in one snapshot. A full replacement discards all older group rows.
+            String readSelections = "SELECT revision,group_key,cosmetic_id,1 AS whole_player FROM "
+                    + CosmeticDatabase.TABLE + " WHERE player_uuid=? UNION ALL "
+                    + "SELECT revision,group_key,cosmetic_id,0 FROM " + CosmeticDatabase.GROUP_TABLE
+                    + " WHERE player_uuid=? ORDER BY revision";
             try (Connection db = active.connection();
-                 PreparedStatement read = db.prepareStatement("SELECT revision,group_key,cosmetic_id FROM "
-                         + CosmeticDatabase.TABLE + " WHERE player_uuid=?")) {
+                 PreparedStatement read = db.prepareStatement(readSelections)) {
                 read.setString(1, player.toString());
+                read.setString(2, player.toString());
+                Map<String, String> selected = new LinkedHashMap<>();
                 try (ResultSet rs = read.executeQuery()) {
-                    if (!rs.next()) return null;
-                    observe(rs.getString(1));
-                    return rs.getString(2) == null ? null : new Selection(rs.getString(2), rs.getString(3));
+                    while (rs.next()) {
+                        observe(rs.getString(1));
+                        if (rs.getBoolean(4)) selected.clear();
+                        String group = rs.getString(2);
+                        String id = rs.getString(3);
+                        if (id != null) selected.put(group, id);
+                        else if (group != null) selected.remove(group);
+                    }
                 }
+                return selected;
             }
         });
     }
@@ -93,15 +93,14 @@ final class CosmeticStateStore implements AutoCloseable {
     CompletableFuture<Void> save(UUID player, String group, String id) {
         final long requestedAt = System.currentTimeMillis() * 1000L;
         return submit(() -> {
-            if ((group == null) != (id == null) || (group != null &&
-                    (group.isEmpty() || id.isEmpty() || group.length() > 255 || id.length() > 255))) {
+            if ((group == null && id != null) || (group != null && (group.isEmpty() || group.length() > 255))
+                    || (id != null && (id.isEmpty() || id.length() > 255))) {
                 throw new IllegalArgumentException("Invalid GLOBAL group or item ID");
             }
             active.recover();
             // A tombstone keeps an older equip retry from resurrecting a cleared selection.
             clock = Math.max(clock + 1, requestedAt);
-            Change change = new Change(player, String.format(Locale.ROOT, "%019d-%s", clock, writer),
-                    group == null ? null : new Selection(group, id));
+            Change change = new Change(player, String.format(Locale.ROOT, "%019d-%s", clock, writer), group, id, group == null);
             active.record(change);
             return active.queueFlush();
         }).thenCompose(completion -> completion);
@@ -171,19 +170,23 @@ final class CosmeticStateStore implements AutoCloseable {
     private static final class Change {
         final UUID player;
         final String revision;
-        final Selection value;
+        final String group;
+        final String id;
+        final boolean wholePlayer;
 
-        Change(UUID player, String revision, Selection value) {
+        Change(UUID player, String revision, String group, String id, boolean wholePlayer) {
             this.player = player;
             this.revision = revision;
-            this.value = value;
+            this.group = group;
+            this.id = id;
+            this.wholePlayer = wholePlayer;
         }
     }
 
     private final class Target {
         final CosmeticDatabase settings;
         final Path journal;
-        final Map<UUID, Change> pending = new LinkedHashMap<>();
+        final Map<Path, Change> pending = new LinkedHashMap<>();
         boolean recovered;
         long retryAfter;
         long lastWarning;
@@ -199,15 +202,27 @@ final class CosmeticStateStore implements AutoCloseable {
         void recover() throws IOException {
             if (recovered) return;
             Files.createDirectories(journal);
-            try (DirectoryStream<Path> files = Files.newDirectoryStream(journal, "*.state")) {
+            try (DirectoryStream<Path> files = Files.newDirectoryStream(journal, "*.{state,slot}")) {
                 for (Path file : files) {
                     String basename = file.getFileName().toString();
-                    UUID player = UUID.fromString(basename.substring(0, basename.length() - 6));
+                    UUID player = UUID.fromString(basename.substring(0, basename.indexOf('.')));
+                    boolean wholePlayer = basename.endsWith(".state");
                     try (DataInputStream data = new DataInputStream(Files.newInputStream(file))) {
                         String rev = data.readUTF();
                         observe(rev);
-                        Selection value = data.readBoolean() ? new Selection(data.readUTF(), data.readUTF()) : null;
-                        pending.put(player, new Change(player, rev, value));
+                        String group = null;
+                        String id = null;
+                        if (wholePlayer) {
+                            // Original journals encode a full player snapshot (zero or one selection).
+                            if (data.readBoolean()) {
+                                group = data.readUTF();
+                                id = data.readUTF();
+                            }
+                        } else {
+                            group = data.readUTF();
+                            if (data.readBoolean()) id = data.readUTF();
+                        }
+                        pending.put(file, new Change(player, rev, group, id, wholePlayer));
                     }
                 }
             }
@@ -216,25 +231,26 @@ final class CosmeticStateStore implements AutoCloseable {
 
         void record(Change change) throws IOException {
             Path tmp = Files.createTempFile(journal, "change-", ".tmp");
+            // Whole-player clears replace the original journal. Independent groups coalesce separately.
+            String suffix = change.wholePlayer ? ".state"
+                    : "." + UUID.nameUUIDFromBytes(change.group.getBytes(StandardCharsets.UTF_8)) + ".slot";
+            Path dest = journal.resolve(change.player + suffix);
             try {
                 try (FileOutputStream stream = new FileOutputStream(tmp.toFile());
                      DataOutputStream data = new DataOutputStream(stream)) {
                     data.writeUTF(change.revision);
-                    data.writeBoolean(change.value != null);
-                    if (change.value != null) {
-                        data.writeUTF(change.value.group);
-                        data.writeUTF(change.value.id);
-                    }
+                    if (!change.wholePlayer) data.writeUTF(change.group);
+                    data.writeBoolean(change.id != null);
+                    if (change.id != null) data.writeUTF(change.id);
                     data.flush();
                     stream.getFD().sync();
                 }
-                Path dest = journal.resolve(change.player + ".state");
                 try {
                     Files.move(tmp, dest, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
                 } catch (AtomicMoveNotSupportedException e) {
                     Files.move(tmp, dest, StandardCopyOption.REPLACE_EXISTING);
                 }
-                pending.put(change.player, change);
+                pending.put(dest, change);
             } finally {
                 Files.deleteIfExists(tmp);
             }
@@ -271,11 +287,11 @@ final class CosmeticStateStore implements AutoCloseable {
         void flush() {
             if (closed || pending.isEmpty() || System.currentTimeMillis() < retryAfter) return;
             try (Connection db = connection()) {
-                for (Change change : new ArrayList<>(pending.values())) {
+                for (Map.Entry<Path, Change> entry : new ArrayList<>(pending.entrySet())) {
                     if (closed) break;
-                    apply(db, change);
-                    Files.deleteIfExists(journal.resolve(change.player + ".state"));
-                    pending.remove(change.player);
+                    apply(db, entry.getValue());
+                    Files.deleteIfExists(entry.getKey());
+                    pending.remove(entry.getKey());
                 }
             } catch (Exception e) {
                 retryAfter = System.currentTimeMillis() + RETRY_MILLIS;
@@ -290,21 +306,26 @@ final class CosmeticStateStore implements AutoCloseable {
         }
 
         void apply(Connection db, Change change) throws SQLException {
-            String table = CosmeticDatabase.TABLE;
+            String table = change.wholePlayer ? CosmeticDatabase.TABLE : CosmeticDatabase.GROUP_TABLE;
             // Also supported by the older SQLite included with Spigot 1.8.
             String insert = settings.sqlite == null ? "INSERT IGNORE INTO " : "INSERT OR IGNORE INTO ";
             db.setAutoCommit(false);
-            try (PreparedStatement seed = db.prepareStatement(insert + table + " (player_uuid,revision) VALUES (?,?)");
+            try (PreparedStatement seed = db.prepareStatement(insert + table
+                         + " (player_uuid,revision,group_key,cosmetic_id) VALUES (?,?,?,?)");
                  PreparedStatement update = db.prepareStatement("UPDATE " + table
-                         + " SET group_key=?,cosmetic_id=?,revision=? WHERE player_uuid=? AND revision<?")) {
+                         + " SET group_key=?,cosmetic_id=?,revision=? WHERE player_uuid=? AND revision<?"
+                         + (change.wholePlayer ? "" : " AND group_key=?"))) {
                 seed.setString(1, change.player.toString());
-                seed.setString(2, "");
+                seed.setString(2, change.revision);
+                seed.setString(3, change.group);
+                seed.setString(4, change.id);
                 seed.executeUpdate();
-                update.setString(1, change.value == null ? null : change.value.group);
-                update.setString(2, change.value == null ? null : change.value.id);
+                update.setString(1, change.group);
+                update.setString(2, change.id);
                 update.setString(3, change.revision);
                 update.setString(4, change.player.toString());
                 update.setString(5, change.revision);
+                if (!change.wholePlayer) update.setString(6, change.group);
                 update.executeUpdate();
                 db.commit();
             } catch (SQLException e) {
