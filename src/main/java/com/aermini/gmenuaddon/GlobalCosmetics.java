@@ -50,6 +50,7 @@ final class GlobalCosmetics implements Listener {
         FLAME("cloak", "hycb", 7),
         PHOENIX("cloak", "hfhzy", 4),
         MYSTICAL("head", "dfs", 2),
+        FOOT_TRAIL("foot", null, 4),
         PARTICLE_HALO("head", null, 2);
 
         final String group;
@@ -106,6 +107,7 @@ final class GlobalCosmetics implements Listener {
         private final int shopPosition;
         private final Visual visual;
         private final NativeParticles.Effect particle;
+        private final FootTrails footTrail;
 
         private Entry(String group, String id, ConfigurationSection item, NativeParticles.Effect particle) {
             this.group = group;
@@ -118,7 +120,10 @@ final class GlobalCosmetics implements Listener {
             shopPage = item.getInt("shop.page");
             shopPosition = item.getInt("shop.position");
             this.particle = particle;
-            visual = particle != null ? Visual.PARTICLE_HALO : Visual.forItem(group, id);
+            footTrail = "foot".equals(group) ? FootTrails.forId(id) : null;
+            if (footTrail != null) visual = Visual.FOOT_TRAIL;
+            else if (particle != null) visual = Visual.PARTICLE_HALO;
+            else visual = Visual.forItem(group, id);
         }
 
         String getGroup() { return group; }
@@ -493,6 +498,11 @@ final class GlobalCosmetics implements Listener {
         Visual visual = entry.visual;
         int age = animation.age++;
         if (age % visual.period != 0) return;
+        if (visual == Visual.FOOT_TRAIL) {
+            Location feet = owner.getLocation();
+            entry.footTrail.draw(feet, nearbyViewers(owner, feet), age);
+            return;
+        }
         if (entry.particle != null) {
             if (animation.nativeFrame == null) animation.nativeFrame = entry.particle.bind(owner);
             animation.nativeFrame.run();

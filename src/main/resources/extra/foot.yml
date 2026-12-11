@@ -1,0 +1,6 @@
+ptphsym:
+  item:
+    material: WOOL
+    data: 2
+  name: '&a普通-品红色羊毛'
+  permission: 'gadgetsmenuaddon.extra.foot.ptphsym'

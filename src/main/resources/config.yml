@@ -139,5 +139,8 @@ items:
     - '&e&l简介：&f&l{desc2}'
     - ''
     - '&a&l到期时间： &r&7{exptime}'
+  extra: # extra物品的lore
+    unlocked: '&c未拥有'
+    locked: '&a已拥有'
 command: 'lp user {player} permission set {permission} true' # 购买成功
 petname: '&b{player} pet'

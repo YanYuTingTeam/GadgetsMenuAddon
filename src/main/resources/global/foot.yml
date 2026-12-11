@@ -1,0 +1,134 @@
+config-version: 2
+lhhj:
+  name: '烈火痕迹'
+  desc1: '火焰粒子移动痕迹的特效'
+  desc2: '我是唯一一个能够将脚踏进地狱的活人'
+  item:
+    material: GOLD_NUGGET
+  permission: 'gadgetsmenuaddon.global.foot.lhhj'
+  shop:
+    page: 3
+    position: 4
+yhhj:
+  name: '烟花痕迹'
+  desc1: '烟花粒子移动的特效'
+  desc2: '这是春节的印记...'
+  item:
+    material: FIREWORK
+  permission: 'gadgetsmenuaddon.global.foot.yhhj'
+  shop:
+    page: 3
+    position: 5
+mybh:
+  name: '墨云步痕'
+  desc1: '墨色烟雾粒子移动痕迹的特效'
+  desc2: '文人笔墨...'
+  item:
+    material: FIREWORK_CHARGE
+  permission: 'gadgetsmenuaddon.global.foot.mybh'
+  shop:
+    page: 3
+    position: 6
+myzh:
+  name: '末影之痕'
+  desc1: '末影粒子移动痕迹的特效'
+  desc2: '就像末影人一样@——@'
+  item:
+    material: ENDER_PEARL
+  permission: 'gadgetsmenuaddon.global.foot.myzh'
+  shop:
+    page: 3
+    position: 7
+yyzh:
+  name: '音乐之痕'
+  desc1: '音符粒子移动痕迹的特效'
+  desc2: '像音乐家一样优雅~'
+  item:
+    material: NOTE_BLOCK
+  permission: 'gadgetsmenuaddon.global.foot.yyzh'
+  shop:
+    page: 3
+    position: 8
+nqbf:
+  name: '怒气步伐'
+  desc1: '怒火粒子移动痕迹的特效'
+  desc2: '(｀Д′)啊呜！！！'
+  item:
+    material: FIREBALL
+  permission: 'gadgetsmenuaddon.global.foot.nqbf'
+  shop:
+    page: 3
+    position: 9
+zybh:
+  name: '紫云步痕'
+  desc1: '紫色云雾粒子移动痕迹的特效'
+  desc2: '“跑都跑的那么帅，我真幸福！”'
+  item:
+    material: POTION
+    data: 8260
+  permission: 'gadgetsmenuaddon.global.foot.zybh'
+  shop:
+    page: 3
+    position: 10
+bxzh:
+  name: '白星之痕'
+  desc1: '白色星星粒子移动痕迹的特效'
+  desc2: '一闪一闪亮金金~'
+  item:
+    material: GHAST_TEAR
+  permission: 'gadgetsmenuaddon.global.foot.bxzh'
+  shop:
+    page: 3
+    position: 11
+mfhj:
+  name: '魔法之痕'
+  desc1: '魔法粒子移动痕迹特效'
+  desc2: 'Magic !'
+  item:
+    material: POTION
+    data: 8204
+  permission: 'gadgetsmenuaddon.global.foot.mfhj'
+  shop:
+    page: 3
+    position: 12
+bjhj:
+  name: '暴击痕迹'
+  desc1: '暴击粒子移动痕迹特效'
+  desc2: '好疼！'
+  item:
+    material: STONE_SWORD
+  permission: 'gadgetsmenuaddon.global.foot.bjhj'
+  shop:
+    page: 3
+    position: 13
+yjhj:
+  name: '岩浆痕迹'
+  desc1: '岩浆粒子移动痕迹特效'
+  desc2: '好烫！'
+  item:
+    material: LAVA_BUCKET
+  permission: 'gadgetsmenuaddon.global.foot.yjhj'
+  shop:
+    page: 3
+    position: 14
+lzzh:
+  name: '蓝之足痕'
+  desc1: '水滴粒子移动痕迹特效'
+  desc2: '水是生命之源！'
+  item:
+    material: INK_SACK
+    data: 4
+  permission: 'gadgetsmenuaddon.global.foot.lzzh'
+  shop:
+    page: 3
+    position: 15
+szhj:
+  name: '水之痕迹'
+  desc1: '水滴粒子移动痕迹特效'
+  desc2: '水是生命之源！'
+  item:
+    material: WATER_BUCKET
+  permission: 'gadgetsmenuaddon.global.foot.szhj'
+  shop:
+    page: 4
+    position: 1

@@ -74,6 +74,7 @@ final class AddonSettings {
         upgradeEffects(directory, "global/head.yml", item -> item.isString("native-particle"));
         upgradeEffects(directory, "global/gadget.yml",
                 item -> Arrays.asList("qq", "dyyj", "666", "ydd").contains(item.getName()));
+        upgradeEffects(directory, "global/foot.yml", item -> true);
     }
 
     private static void upgradeEffects(File directory, String resource,
