@@ -65,9 +65,35 @@ final class AddonSettings {
             }
         }
         if (additions.length() == 0) return;
-        Path path = file.toPath();
+        appendConfiguration(file.toPath(), additions.toString());
+    }
+
+    static void upgradeHeadEffects(File directory) throws IOException {
+        File file = new File(directory, "global/head.yml");
+        if (!file.isFile()) return;
+        YamlConfiguration current = read(file);
+        if (current.getInt("config-version") >= 2) return;
+        YamlConfiguration additions = new YamlConfiguration();
+        try (InputStreamReader reader = new InputStreamReader(
+                AddonSettings.class.getResourceAsStream("/global/head.yml"), StandardCharsets.UTF_8)) {
+            YamlConfiguration defaults = YamlConfiguration.loadConfiguration(reader);
+            for (String key : defaults.getKeys(false)) {
+                if (defaults.isString(key + ".native-particle") && !current.contains(key)) {
+                    for (String field : defaults.getConfigurationSection(key).getKeys(true)) {
+                        String path = key + "." + field;
+                        if (!defaults.isConfigurationSection(path)) additions.set(path, defaults.get(path));
+                    }
+                }
+            }
+        }
+        additions.set("config-version", 2);
+        appendConfiguration(file.toPath(), additions.saveToString());
+    }
+
+    // Append missing defaults atomically, preserving the administrator's text and comments.
+    private static void appendConfiguration(Path path, String additions) throws IOException {
         String original = new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
-        Path tmp = Files.createTempFile(path.getParent(), "messages-", ".tmp");
+        Path tmp = Files.createTempFile(path.getParent(), "upgrade-", ".tmp");
         try {
             Files.write(tmp, (original + (original.endsWith("\n") ? "" : "\n") + additions).getBytes(StandardCharsets.UTF_8));
             try {

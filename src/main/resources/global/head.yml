@@ -1,3 +1,26 @@
+config-version: 2
+hyxs:
+  name: '火云邪神'
+  desc1: '旋转火焰粒子特效'
+  desc2: '火焰,包围着我...'
+  native-particle: 'Town Aura'
+  item:
+    material: MYCEL
+  permission: 'gadgetsmenuaddon.global.head.hyxs'
+  shop:
+    page: 4
+    position: 2
+lxgh:
+  name: '绿星光环'
+  desc1: '旋转绿色粒子特效'
+  desc2: '星光环绕着我...'
+  native-particle: 'Happy Villager'
+  item:
+    material: EMERALD
+  permission: 'gadgetsmenuaddon.global.head.lxgh'
+  shop:
+    page: 4
+    position: 3
 dfs:
   name: '大法师'
   desc1: '紫星立场+符文披风粒子特效'
@@ -8,3 +31,203 @@ dfs:
   shop:
     page: 4
     position: 4
+hygh:
+  name: '火焰光环'
+  desc1: '火焰特效'
+  desc2: '好烫！'
+  native-particle: 'Flame'
+  item:
+    material: GOLD_NUGGET
+  permission: 'gadgetsmenuaddon.global.head.hygh'
+  shop:
+    page: 4
+    position: 5
+cwgh:
+  name: '彩雾光环'
+  desc1: '彩色云雾粒子头部光环特效'
+  desc2: '五颜六色！'
+  native-particle: 'Mob Spell'
+  item:
+    material: EXP_BOTTLE
+  permission: 'gadgetsmenuaddon.global.head.cwgh'
+  shop:
+    page: 4
+    position: 6
+axgh:
+  name: '爱心光环'
+  desc1: '爱心特效'
+  desc2: '♥我爱你♥'
+  native-particle: 'Heart'
+  item:
+    material: RED_ROSE
+  permission: 'gadgetsmenuaddon.global.head.axgh'
+  shop:
+    page: 4
+    position: 7
+yhgh:
+  name: '烟花光环'
+  desc1: '烟花特效'
+  desc2: '这是春节的味道~'
+  native-particle: 'Fireworks Spark'
+  item:
+    material: FIREWORK
+  permission: 'gadgetsmenuaddon.global.head.yhgh'
+  shop:
+    page: 4
+    position: 8
+msgh:
+  name: '墨色光环'
+  desc1: '墨色粒子头部光环特效'
+  desc2: '文人笔墨~'
+  native-particle: 'Smoke'
+  item:
+    material: FIREWORK_CHARGE
+  permission: 'gadgetsmenuaddon.global.head.msgh'
+  shop:
+    page: 4
+    position: 9
+mygh:
+  name: '末影光环'
+  desc1: '末影光环特效'
+  desc2: '我不是末影人~'
+  native-particle: 'Portal'
+  item:
+    material: ENDER_PEARL
+  permission: 'gadgetsmenuaddon.global.head.mygh'
+  shop:
+    page: 4
+    position: 10
+yygh:
+  name: '音乐光环'
+  desc1: '音符粒子头部光环特效'
+  desc2: '像音乐家一样优雅'
+  native-particle: 'Note'
+  item:
+    material: NOTE_BLOCK
+  permission: 'gadgetsmenuaddon.global.head.yygh'
+  shop:
+    page: 4
+    position: 11
+mjgh:
+  name: '萌菌光环'
+  desc1: '菌丝粒子头部光环特效'
+  desc2: '宅到长蘑菇=-='
+  native-particle: 'Town Aura'
+  item:
+    material: MYCEL
+  permission: 'gadgetsmenuaddon.global.head.mjgh'
+  shop:
+    page: 4
+    position: 12
+cxgh:
+  name: '翠星光环'
+  desc1: '翠星粒子特效'
+  desc2: '只是一点点绿'
+  native-particle: 'Spell'
+  item:
+    material: ENDER_CHEST
+  permission: 'gadgetsmenuaddon.global.head.cxgh'
+  shop:
+    page: 4
+    position: 13
+nqgh:
+  name: '怒气光环'
+  desc1: '怒气粒子特效  (努力粒子特效)'
+  desc2: '呀！！！我生气了！'
+  native-particle: 'Angry Villager'
+  item:
+    material: FIREBALL
+  permission: 'gadgetsmenuaddon.global.head.nqgh'
+  shop:
+    page: 4
+    position: 14
+zxgh:
+  name: '紫星光环'
+  desc1: '紫色星星粒子头部光环特效'
+  desc2: '紫色的星星？'
+  native-particle: 'Witch Spell'
+  item:
+    material: POTION
+    data: 8260
+  permission: 'gadgetsmenuaddon.global.head.zxgh'
+  shop:
+    page: 4
+    position: 15
+bxgh:
+  name: '白星光环'
+  desc1: '白星粒子特效'
+  desc2: '又有一些奇怪的想法...'
+  native-particle: 'Instant Spell'
+  item:
+    material: GHAST_TEAR
+  permission: 'gadgetsmenuaddon.global.head.bxgh'
+  shop:
+    page: 5
+    position: 1
+mfbjgh:
+  name: '魔法暴击光环'
+  desc1: '魔法暴击粒子特效'
+  desc2: '法师！这好疼！'
+  native-particle: 'Magic Crit'
+  item:
+    material: POTION
+    data: 8204
+  permission: 'gadgetsmenuaddon.global.head.mfbjgh'
+  shop:
+    page: 5
+    position: 2
+bjgh:
+  name: '暴击光环'
+  desc1: '暴击粒子特效'
+  desc2: '武土！这好疼！'
+  native-particle: 'Crit'
+  item:
+    material: STONE_SWORD
+  permission: 'gadgetsmenuaddon.global.head.bjgh'
+  shop:
+    page: 5
+    position: 3
+yjgh:
+  name: '岩浆光环'
+  desc1: '岩浆粒子特效'
+  desc2: '呀，好烫！'
+  native-particle: 'Drip Lava'
+  item:
+    material: LAVA_BUCKET
+  permission: 'gadgetsmenuaddon.global.head.yjgh'
+  shop:
+    page: 5
+    position: 4
+sdgh:
+  name: '水滴光环'
+  desc1: '水滴粒子头部光环特效'
+  desc2: '哗啦啦，我是水仙子！'
+  native-particle: 'Drip Water'
+  item:
+    material: WATER_BUCKET
+  permission: 'gadgetsmenuaddon.global.head.sdgh'
+  shop:
+    page: 5
+    position: 5
+mhgh:
+  name: '冒汗光环'
+  desc1: '水花粒子头部光环特效'
+  desc2: '啊...真热！'
+  native-particle: 'Water Splash'
+  item:
+    material: NETHER_STAR
+  permission: 'gadgetsmenuaddon.global.head.mhgh'
+  shop:
+    page: 5
+    position: 6
+hf:
+  name: '花粉'
+  desc1: '花粉粒子特效'
+  desc2: '我是花雨庭的忠实粉丝~'
+  native-particle: 'Redstone'
+  item:
+    material: REDSTONE
+  permission: 'gadgetsmenuaddon.global.head.hf'
+  shop:
+    page: 5
+    position: 7

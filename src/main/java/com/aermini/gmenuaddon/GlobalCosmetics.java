@@ -6,7 +6,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -46,7 +45,8 @@ final class GlobalCosmetics implements Listener {
         REDSTONE("cloak", "hscb", 7),
         FLAME("cloak", "hycb", 7),
         PHOENIX("cloak", "hfhzy", 4),
-        MYSTICAL("head", "dfs", 2);
+        MYSTICAL("head", "dfs", 2),
+        PARTICLE_HALO("head", null, 2);
 
         final String group;
         final String id;
@@ -60,7 +60,7 @@ final class GlobalCosmetics implements Listener {
 
         static Visual forItem(String group, String id) {
             for (Visual visual : values()) {
-                if (visual.group.equals(group) && visual.id.equals(id)) return visual;
+                if (visual.group.equals(group) && id.equals(visual.id)) return visual;
             }
             return null;
         }
@@ -101,8 +101,9 @@ final class GlobalCosmetics implements Listener {
         private final int shopPage;
         private final int shopPosition;
         private final Visual visual;
+        private final NativeParticles.Effect particle;
 
-        private Entry(String group, String id, ConfigurationSection item) {
+        private Entry(String group, String id, ConfigurationSection item, NativeParticles.Effect particle) {
             this.group = group;
             this.id = id;
             name = item.getString("name", id);
@@ -112,7 +113,8 @@ final class GlobalCosmetics implements Listener {
             icon = Items.icon(item, new ItemStack(Material.PAPER));
             shopPage = item.getInt("shop.page");
             shopPosition = item.getInt("shop.position");
-            visual = Visual.forItem(group, id);
+            this.particle = particle;
+            visual = particle != null ? Visual.PARTICLE_HALO : Visual.forItem(group, id);
         }
 
         String getGroup() { return group; }
@@ -132,13 +134,14 @@ final class GlobalCosmetics implements Listener {
     private final CosmeticStateStore store;
     private final Plugin gadgetsMenu;
     private final ClassicCloaks classic;
+    private final NativeParticles nativeParticles;
     private ConfigurationSection main;
     private ConfigurationSection sub;
     private YamlConfiguration messages;
     private Map<String, Map<String, Entry>> groups;
     // Store stable identifiers independently of this server's currently available definitions.
     private final Map<UUID, Map<String, String>> wearing = new HashMap<>();
-    private final Map<UUID, EnumMap<Visual, Animation>> animations = new HashMap<>();
+    private final Map<UUID, Map<Entry, Animation>> animations = new HashMap<>();
     private final Map<UUID, PendingLoad> loading = new HashMap<>();
     private BukkitTask particles;
     private int hatFrameTick;
@@ -156,6 +159,13 @@ final class GlobalCosmetics implements Listener {
             plugin.getLogger().log(Level.WARNING, "无法加载英雄披风、蝙蝠之翼和大法师的原版效果", unavailable);
         }
         classic = nativeFrames;
+        NativeParticles availableParticles = null;
+        try {
+            availableParticles = new NativeParticles(gadgetsMenu);
+        } catch (IllegalStateException | LinkageError unavailable) {
+            plugin.getLogger().log(Level.WARNING, "无法加载 GadgetsMenu 原版粒子光环", unavailable);
+        }
+        nativeParticles = availableParticles;
         useLuckPerms = Bukkit.getPluginManager().isPluginEnabled("LuckPerms");
         reload(settings);
         Bukkit.getPluginManager().registerEvents(this, plugin);
@@ -170,7 +180,17 @@ final class GlobalCosmetics implements Listener {
             for (String key : file.getValue().getKeys(false)) {
                 ConfigurationSection item = file.getValue().getConfigurationSection(key);
                 if (item == null) continue;
-                Entry entry = new Entry(group, key, item);
+                String particleId = item.getString("native-particle", "").trim();
+                NativeParticles.Effect effect = null;
+                if (!particleId.isEmpty()) {
+                    if (nativeParticles == null) continue;
+                    effect = nativeParticles.resolve(particleId);
+                    if (effect == null) {
+                        plugin.getLogger().warning("global/" + group + ".yml: unknown native-particle " + particleId + " for " + key);
+                        continue;
+                    }
+                }
+                Entry entry = new Entry(group, key, item, effect);
                 if (entry.visual != null && entry.visual.usesNativeFrame() && classic == null) continue;
                 if (entry.permission.isEmpty()) {
                     plugin.getLogger().warning("global/" + group + ".yml: missing permission for " + key);
@@ -181,6 +201,7 @@ final class GlobalCosmetics implements Listener {
             next.put(group, items);
         }
         groups = next;
+        animations.clear();
         main = settings.gui.getConfigurationSection("mainpage");
         sub = settings.gui.getConfigurationSection("subgui");
         messages = settings.messages;
@@ -236,9 +257,9 @@ final class GlobalCosmetics implements Listener {
     }
 
     private void setWearing(UUID uuid, Map<String, String> equipped) {
-        EnumMap<Visual, Animation> active = animations.get(uuid);
+        Map<Entry, Animation> active = animations.get(uuid);
         if (active != null) {
-            active.keySet().removeIf(visual -> !visual.id.equals(equipped.get(visual.group)));
+            active.keySet().removeIf(entry -> !entry.id.equals(equipped.get(entry.group)));
             if (active.isEmpty()) animations.remove(uuid);
         }
         if (equipped.isEmpty()) {
@@ -285,22 +306,29 @@ final class GlobalCosmetics implements Listener {
             if ("close".equals(group)) action = player::closeInventory;
             else if ("cancel".equals(group)) action = () -> cancel(player, menu);
             else action = () -> openGroup(player, group, 0);
-            button(menu, button, action);
+            button(menu, button.getInt("slot", -1), button, action);
         }
         menu.open(player);
     }
 
     private void openGroup(Player player, String group, int requestedPage) {
-        int size = size(sub, 36);
-        List<Integer> slots = Items.slots(sub, "slots", size);
-        ConfigurationSection groupButton = main.getConfigurationSection(group);
-        List<String> controls = Arrays.asList("groupitem", "tomain", "cancel", "close");
-        List<Integer> fixed = new ArrayList<>();
-        for (String control : controls) {
-            int slot = sub.getInt(control + ".slot", -1);
-            if (slot >= 0 && slot < size) fixed.add(slot);
+        int baseSize = size(sub, 36);
+        List<Integer> slots = Items.slots(sub, "slots", baseSize);
+        // Insert a display row below the existing items, shifting any lower controls with it.
+        boolean expand = "head".equals(group) && baseSize < 54 && !slots.isEmpty();
+        int newRow = expand ? (Collections.max(slots) / 9 + 1) * 9 : baseSize;
+        int size = expand ? baseSize + 9 : baseSize;
+        if (expand) {
+            for (int column = 1; column <= 7; column++) slots.add(newRow + column);
         }
-        slots.removeAll(fixed);
+        ConfigurationSection groupButton = main.getConfigurationSection(group);
+        Map<String, Integer> controls = new HashMap<>();
+        for (String control : Arrays.asList("groupitem", "tomain", "cancel", "close")) {
+            int slot = sub.getInt(control + ".slot", -1);
+            if (expand && slot >= newRow && slot < baseSize) slot += 9;
+            controls.put(control, slot);
+        }
+        slots.removeAll(controls.values());
         List<Entry> items = entries(group);
         int previous = -1;
         int next = -1;
@@ -308,7 +336,7 @@ final class GlobalCosmetics implements Listener {
             // Use empty slots first. Custom layouts can allocate all remaining slots to items.
             List<Integer> navigation = new ArrayList<>();
             for (int i = size - 1; i >= 0 && navigation.size() < 2; i--) {
-                if (!fixed.contains(i) && !slots.contains(i)) navigation.add(i);
+                if (!controls.containsValue(i) && !slots.contains(i)) navigation.add(i);
             }
             while (navigation.size() < 2 && slots.size() > 1) {
                 navigation.add(slots.remove(slots.size() - 1));
@@ -325,10 +353,10 @@ final class GlobalCosmetics implements Listener {
                 .replace("{groupname}", groupButton.getString("name", group))
                 .replace("{page}", String.valueOf(page + 1)).replace("{total}", String.valueOf(pages));
         AddonMenu menu = new AddonMenu(player, size, title);
-        menu.set(sub.getInt("groupitem.slot", -1), buttonIcon(groupButton), null);
-        button(menu, sub.getConfigurationSection("tomain"), () -> open(player));
-        button(menu, sub.getConfigurationSection("close"), player::closeInventory);
-        button(menu, sub.getConfigurationSection("cancel"), () -> cancel(player, menu));
+        menu.set(controls.get("groupitem"), buttonIcon(groupButton), null);
+        button(menu, controls.get("tomain"), sub.getConfigurationSection("tomain"), () -> open(player));
+        button(menu, controls.get("close"), sub.getConfigurationSection("close"), player::closeInventory);
+        button(menu, controls.get("cancel"), sub.getConfigurationSection("cancel"), () -> cancel(player, menu));
         for (int i = 0; i < slots.size() && page * slots.size() + i < items.size(); i++) {
             Entry entry = items.get(page * slots.size() + i);
             setButton(menu, slots.get(i), player, entry, sub.getConfigurationSection("global"));
@@ -343,8 +371,8 @@ final class GlobalCosmetics implements Listener {
         return value >= 9 && value <= 54 && value % 9 == 0 ? value : fallback;
     }
 
-    private static void button(AddonMenu menu, ConfigurationSection config, Runnable action) {
-        if (config != null) menu.set(config.getInt("slot", -1), buttonIcon(config), action);
+    private static void button(AddonMenu menu, int slot, ConfigurationSection config, Runnable action) {
+        if (config != null) menu.set(slot, buttonIcon(config), action);
     }
 
     private static ItemStack buttonIcon(ConfigurationSection config) {
@@ -449,17 +477,23 @@ final class GlobalCosmetics implements Listener {
                 if (!owner.hasPermission(entry.permission)) continue;
                 if (entry.visual == Visual.SANTA_HAT) drawSantaHat(owner);
                 else if (entry.visual == Visual.GRAVITY_RUNES) drawGravityRunes(owner);
-                else tickAnimation(owner, entry.visual);
+                else tickAnimation(owner, entry);
             }
         }
         stopIfEmpty();
     }
 
-    private void tickAnimation(Player owner, Visual visual) {
-        EnumMap<Visual, Animation> active = animations.computeIfAbsent(owner.getUniqueId(), uuid -> new EnumMap<>(Visual.class));
-        Animation animation = active.computeIfAbsent(visual, key -> new Animation());
+    private void tickAnimation(Player owner, Entry entry) {
+        Map<Entry, Animation> active = animations.computeIfAbsent(owner.getUniqueId(), uuid -> new HashMap<>());
+        Animation animation = active.computeIfAbsent(entry, key -> new Animation());
+        Visual visual = entry.visual;
         int age = animation.age++;
         if (age % visual.period != 0) return;
+        if (entry.particle != null) {
+            if (animation.nativeFrame == null) animation.nativeFrame = entry.particle.bind(owner);
+            animation.nativeFrame.run();
+            return;
+        }
         // Native cloak shapes skip the next frame after movement. The phoenix follows its wearer in flight.
         if (animation.moved && visual != Visual.PHOENIX) {
             animation.moved = false;
@@ -490,7 +524,7 @@ final class GlobalCosmetics implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     public void onMove(PlayerMoveEvent event) {
-        EnumMap<Visual, Animation> active = animations.get(event.getPlayer().getUniqueId());
+        Map<Entry, Animation> active = animations.get(event.getPlayer().getUniqueId());
         if (active == null) return;
         Location from = event.getFrom(), to = event.getTo();
         if (to != null && (from.getX() != to.getX() || from.getY() != to.getY() || from.getZ() != to.getZ())) {
