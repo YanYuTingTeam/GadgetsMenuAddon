@@ -23,6 +23,12 @@ final class ClassicCloaks {
     private final Constructor<?> mystical;
 
     ClassicCloaks(Plugin gadgetsMenu) {
+        if (gadgetsMenu == null) {
+            wearerId = null;
+            onUpdate = null;
+            hero = bat = mystical = null;
+            return;
+        }
         try {
             ClassLoader loader = gadgetsMenu.getClass().getClassLoader();
             Class<?> cloak = loader.loadClass(CLOAKS + "types.Cloak");
@@ -45,15 +51,15 @@ final class ClassicCloaks {
     }
 
     Runnable hero(Player wearer) {
-        return bind(hero, wearer);
+        return hero == null ? () -> StandaloneCloaks.hero(wearer) : bind(hero, wearer);
     }
 
     Runnable bat(Player wearer) {
-        return bind(bat, wearer);
+        return bat == null ? () -> StandaloneCloaks.bat(wearer) : bind(bat, wearer);
     }
 
     Runnable mystical(Player wearer) {
-        return bind(mystical, wearer);
+        return mystical == null ? new StandaloneCloaks.Mystical(wearer) : bind(mystical, wearer);
     }
 
     private Runnable bind(Constructor<?> constructor, Player wearer) {
@@ -79,10 +85,11 @@ final class ClassicCloaks {
     }
 
     static List<Player> wingViewers(Plugin gadgetsMenu, Player wearer, Location feet) {
-        if (!gadgetsMenu.getConfig().getBoolean("Settings.Show-Cloak-Effect-To-Everyone", true)) {
+        if (gadgetsMenu != null && !gadgetsMenu.getConfig().getBoolean("Settings.Show-Cloak-Effect-To-Everyone", true)) {
             return Collections.singletonList(wearer);
         }
-        boolean hideVanished = gadgetsMenu.getConfig().getBoolean("Settings.Hide-Cloak-Effect-For-Vanished-Player", true);
+        boolean hideVanished = gadgetsMenu == null
+                || gadgetsMenu.getConfig().getBoolean("Settings.Hide-Cloak-Effect-For-Vanished-Player", true);
         if (hideVanished && wearer.getGameMode() == GameMode.SPECTATOR) return Collections.singletonList(wearer);
         List<Player> viewers = new ArrayList<>();
         for (Player viewer : feet.getWorld().getPlayers()) {

@@ -2,8 +2,7 @@ name: GadgetsMenuAddon
 version: '${project.version}'
 author: AerMini
 main: com.aermini.gmenuaddon.GadgetsMenuAddon
-depend: [GadgetsMenu]
-softdepend: [Vault, ReMultiEconomy, LuckPerms]
+softdepend: [GadgetsMenu, Vault, ReMultiEconomy, LuckPerms]
 commands:
   lizi:
     description: 打开特效系统

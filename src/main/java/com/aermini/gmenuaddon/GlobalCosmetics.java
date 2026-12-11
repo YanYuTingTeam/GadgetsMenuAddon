@@ -141,9 +141,9 @@ final class GlobalCosmetics implements Listener {
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(ZoneId.systemDefault());
     private final JavaPlugin plugin;
     private final CosmeticStateStore store;
-    private final Plugin gadgetsMenu;
-    private final ClassicCloaks classic;
-    private final NativeParticles nativeParticles;
+    private Plugin gadgetsMenu;
+    private ClassicCloaks classic;
+    private NativeParticles nativeParticles;
     private ConfigurationSection main;
     private ConfigurationSection sub;
     private YamlConfiguration messages;
@@ -157,28 +157,30 @@ final class GlobalCosmetics implements Listener {
     private boolean useLuckPerms;
     private long nextLoadWarning;
 
-    GlobalCosmetics(JavaPlugin plugin, CosmeticStateStore store, AddonSettings settings) {
+    GlobalCosmetics(JavaPlugin plugin, CosmeticStateStore store, AddonSettings settings, Plugin gadgetsMenu) {
         this.plugin = plugin;
         this.store = store;
-        gadgetsMenu = Bukkit.getPluginManager().getPlugin("GadgetsMenu");
-        ClassicCloaks nativeFrames = null;
-        try {
-            nativeFrames = new ClassicCloaks(gadgetsMenu);
-        } catch (IllegalStateException | LinkageError unavailable) {
-            plugin.getLogger().log(Level.WARNING, "无法加载英雄披风、蝙蝠之翼和大法师的原版效果", unavailable);
-        }
-        classic = nativeFrames;
-        NativeParticles availableParticles = null;
-        try {
-            availableParticles = new NativeParticles(gadgetsMenu);
-        } catch (IllegalStateException | LinkageError unavailable) {
-            plugin.getLogger().log(Level.WARNING, "无法加载 GadgetsMenu 原版粒子光环", unavailable);
-        }
-        nativeParticles = availableParticles;
+        bindRenderers(gadgetsMenu);
         useLuckPerms = Bukkit.getPluginManager().isPluginEnabled("LuckPerms");
         reload(settings);
         Bukkit.getPluginManager().registerEvents(this, plugin);
         restoreOnline();
+    }
+
+    void bindRenderers(Plugin gadgetsMenu) {
+        this.gadgetsMenu = gadgetsMenu;
+        try {
+            classic = new ClassicCloaks(gadgetsMenu);
+        } catch (IllegalStateException | LinkageError unavailable) {
+            plugin.getLogger().log(Level.WARNING, "GadgetsMenu 披风接口不可用，GLOBAL 改用独立绘制", unavailable);
+            classic = new ClassicCloaks(null);
+        }
+        try {
+            nativeParticles = new NativeParticles(gadgetsMenu);
+        } catch (IllegalStateException | LinkageError unavailable) {
+            plugin.getLogger().log(Level.WARNING, "GadgetsMenu 粒子接口不可用，GLOBAL 改用独立绘制", unavailable);
+            nativeParticles = new NativeParticles(null);
+        }
     }
 
     void reload(AddonSettings settings) {
@@ -192,7 +194,6 @@ final class GlobalCosmetics implements Listener {
                 String particleId = item.getString("native-particle", "").trim();
                 NativeParticles.Effect effect = null;
                 if (!particleId.isEmpty()) {
-                    if (nativeParticles == null) continue;
                     effect = nativeParticles.resolve(particleId);
                     if (effect == null) {
                         plugin.getLogger().warning("global/" + group + ".yml: unknown native-particle " + particleId + " for " + key);
@@ -200,7 +201,6 @@ final class GlobalCosmetics implements Listener {
                     }
                 }
                 Entry entry = new Entry(group, key, item, effect);
-                if (entry.visual != null && entry.visual.usesNativeFrame() && classic == null) continue;
                 if (entry.permission.isEmpty()) {
                     plugin.getLogger().warning("global/" + group + ".yml: missing permission for " + key);
                     continue;

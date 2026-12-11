@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -30,7 +31,17 @@ final class AddonSettings {
     final Map<String, YamlConfiguration> globals;
     final Map<String, YamlConfiguration> categories;
 
-    AddonSettings(File directory) throws IOException {
+    AddonSettings(File directory, boolean withShop) throws IOException {
+        gui = read(new File(directory, "gui.yml"));
+        messages = read(new File(directory, "messages.yml"));
+        database = read(new File(directory, "database.yml"));
+        globals = readDirectory(new File(directory, "global"));
+        if (!withShop) {
+            config = new YamlConfiguration();
+            extraFoot = new YamlConfiguration();
+            categories = Collections.emptyMap();
+            return;
+        }
         config = read(new File(directory, "config.yml"));
         // Keep the same fallback for missing shop settings as JavaPlugin.getConfig().
         try (InputStream resource = AddonSettings.class.getResourceAsStream("/config.yml")) {
@@ -38,11 +49,7 @@ final class AddonSettings {
                 config.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(resource, StandardCharsets.UTF_8)));
             }
         }
-        gui = read(new File(directory, "gui.yml"));
-        messages = read(new File(directory, "messages.yml"));
-        database = read(new File(directory, "database.yml"));
         extraFoot = read(new File(directory, "extra/foot.yml"));
-        globals = readDirectory(new File(directory, "global"));
         categories = readDirectory(new File(directory, "gadgetsmenu"));
         if (!config.isConfigurationSection("intro") || Items.slots(config, "items.slots", 54).isEmpty()) {
             throw new IOException("config.yml 需要配置 intro 和有效的 items.slots");

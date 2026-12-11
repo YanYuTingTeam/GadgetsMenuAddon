@@ -10,10 +10,12 @@ import org.bukkit.event.Event;
 import org.bukkit.event.EventException;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 final class PetNames implements Listener {
     private final JavaPlugin plugin;
@@ -21,7 +23,9 @@ final class PetNames implements Listener {
     private final Set<UUID> owners = new HashSet<>();
     private final Set<Entity> spawned = new HashSet<>();
     private boolean queued;
+    private boolean closed;
     private final boolean nativeSpawnEvent;
+    private final BukkitTask refresh;
 
     PetNames(JavaPlugin plugin, NativeGadgets gadgets) {
         this.plugin = plugin;
@@ -30,7 +34,7 @@ final class PetNames implements Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         // Native renames and some follow/teleport paths have no common event on Free and Premium.
         // Recheck just the active pets. The entity's metadata is only sent when its name changed.
-        plugin.getServer().getScheduler().runTaskTimer(plugin,
+        refresh = plugin.getServer().getScheduler().runTaskTimer(plugin,
                 () -> owners.removeIf(id -> !apply(plugin.getServer().getPlayer(id))), 20L, 20L);
     }
 
@@ -93,7 +97,7 @@ final class PetNames implements Listener {
     }
 
     private boolean apply(Player player) {
-        if (player == null || !player.isOnline()) return false;
+        if (closed || player == null || !player.isOnline()) return false;
         return gadgets.applyPetName(player, name(player), null);
     }
 
@@ -105,5 +109,13 @@ final class PetNames implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         owners.remove(event.getPlayer().getUniqueId());
+    }
+
+    void close() {
+        closed = true;
+        refresh.cancel();
+        HandlerList.unregisterAll(this);
+        owners.clear();
+        spawned.clear();
     }
 }
