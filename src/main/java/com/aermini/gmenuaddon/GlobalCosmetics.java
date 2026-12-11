@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -27,21 +28,52 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.plugin.IllegalPluginAccessException;
 import org.bukkit.scheduler.BukkitTask;
 
 final class GlobalCosmetics implements Listener {
     private enum Visual {
-        SANTA_HAT, GRAVITY_RUNES;
+        SANTA_HAT("hat", "sdlm", 4),
+        GRAVITY_RUNES("gadget", "ylfw", 1),
+        HERO("cloak", "yxpf", 5),
+        BAT("cloak", "bfzy", 7),
+        BUTTERFLY("cloak", "hdcb", 7),
+        REDSTONE("cloak", "hscb", 7),
+        FLAME("cloak", "hycb", 7),
+        PHOENIX("cloak", "hfhzy", 4),
+        MYSTICAL("head", "dfs", 2);
+
+        final String group;
+        final String id;
+        final int period;
+
+        Visual(String group, String id, int period) {
+            this.group = group;
+            this.id = id;
+            this.period = period;
+        }
 
         static Visual forItem(String group, String id) {
-            if ("hat".equals(group) && "sdlm".equals(id)) return SANTA_HAT;
-            if ("gadget".equals(group) && "ylfw".equals(id)) return GRAVITY_RUNES;
+            for (Visual visual : values()) {
+                if (visual.group.equals(group) && visual.id.equals(id)) return visual;
+            }
             return null;
         }
+
+        boolean usesNativeFrame() {
+            return this == HERO || this == BAT || this == MYSTICAL;
+        }
+    }
+
+    private static final class Animation {
+        int age;
+        boolean moved;
+        Runnable nativeFrame;
     }
 
     private static final class PendingLoad {
@@ -98,12 +130,15 @@ final class GlobalCosmetics implements Listener {
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(ZoneId.systemDefault());
     private final JavaPlugin plugin;
     private final CosmeticStateStore store;
+    private final Plugin gadgetsMenu;
+    private final ClassicCloaks classic;
     private ConfigurationSection main;
     private ConfigurationSection sub;
     private YamlConfiguration messages;
     private Map<String, Map<String, Entry>> groups;
     // Store stable identifiers independently of this server's currently available definitions.
     private final Map<UUID, Map<String, String>> wearing = new HashMap<>();
+    private final Map<UUID, EnumMap<Visual, Animation>> animations = new HashMap<>();
     private final Map<UUID, PendingLoad> loading = new HashMap<>();
     private BukkitTask particles;
     private int hatFrameTick;
@@ -113,6 +148,14 @@ final class GlobalCosmetics implements Listener {
     GlobalCosmetics(JavaPlugin plugin, CosmeticStateStore store, AddonSettings settings) {
         this.plugin = plugin;
         this.store = store;
+        gadgetsMenu = Bukkit.getPluginManager().getPlugin("GadgetsMenu");
+        ClassicCloaks nativeFrames = null;
+        try {
+            nativeFrames = new ClassicCloaks(gadgetsMenu);
+        } catch (IllegalStateException | LinkageError unavailable) {
+            plugin.getLogger().log(Level.WARNING, "无法加载英雄披风、蝙蝠之翼和大法师的原版效果", unavailable);
+        }
+        classic = nativeFrames;
         useLuckPerms = Bukkit.getPluginManager().isPluginEnabled("LuckPerms");
         reload(settings);
         Bukkit.getPluginManager().registerEvents(this, plugin);
@@ -128,6 +171,7 @@ final class GlobalCosmetics implements Listener {
                 ConfigurationSection item = file.getValue().getConfigurationSection(key);
                 if (item == null) continue;
                 Entry entry = new Entry(group, key, item);
+                if (entry.visual != null && entry.visual.usesNativeFrame() && classic == null) continue;
                 if (entry.permission.isEmpty()) {
                     plugin.getLogger().warning("global/" + group + ".yml: missing permission for " + key);
                     continue;
@@ -192,6 +236,11 @@ final class GlobalCosmetics implements Listener {
     }
 
     private void setWearing(UUID uuid, Map<String, String> equipped) {
+        EnumMap<Visual, Animation> active = animations.get(uuid);
+        if (active != null) {
+            active.keySet().removeIf(visual -> !visual.id.equals(equipped.get(visual.group)));
+            if (active.isEmpty()) animations.remove(uuid);
+        }
         if (equipped.isEmpty()) {
             wearing.remove(uuid);
             stopIfEmpty();
@@ -388,6 +437,7 @@ final class GlobalCosmetics implements Listener {
             Map.Entry<UUID, Map<String, String>> equipped = iterator.next();
             Player owner = Bukkit.getPlayer(equipped.getKey());
             if (owner == null) {
+                animations.remove(equipped.getKey());
                 iterator.remove();
                 continue;
             }
@@ -398,10 +448,54 @@ final class GlobalCosmetics implements Listener {
                 if (entry.visual == Visual.SANTA_HAT && !drawHats) continue;
                 if (!owner.hasPermission(entry.permission)) continue;
                 if (entry.visual == Visual.SANTA_HAT) drawSantaHat(owner);
-                else drawGravityRunes(owner);
+                else if (entry.visual == Visual.GRAVITY_RUNES) drawGravityRunes(owner);
+                else tickAnimation(owner, entry.visual);
             }
         }
         stopIfEmpty();
+    }
+
+    private void tickAnimation(Player owner, Visual visual) {
+        EnumMap<Visual, Animation> active = animations.computeIfAbsent(owner.getUniqueId(), uuid -> new EnumMap<>(Visual.class));
+        Animation animation = active.computeIfAbsent(visual, key -> new Animation());
+        int age = animation.age++;
+        if (age % visual.period != 0) return;
+        // Native cloak shapes skip the next frame after movement. The phoenix follows its wearer in flight.
+        if (animation.moved && visual != Visual.PHOENIX) {
+            animation.moved = false;
+            return;
+        }
+        if (visual.usesNativeFrame()) {
+            if (animation.nativeFrame == null) {
+                switch (visual) {
+                    case HERO: animation.nativeFrame = classic.hero(owner); break;
+                    case BAT: animation.nativeFrame = classic.bat(owner); break;
+                    case MYSTICAL: animation.nativeFrame = classic.mystical(owner); break;
+                    default: throw new AssertionError(visual);
+                }
+            }
+            animation.nativeFrame.run();
+            return;
+        }
+        Location feet = owner.getLocation();
+        List<Player> viewers = ClassicCloaks.wingViewers(gadgetsMenu, owner, feet);
+        switch (visual) {
+            case BUTTERFLY: AngelWings.BUTTERFLY.draw(feet, viewers); break;
+            case REDSTONE: AngelWings.REDSTONE.draw(feet, viewers); break;
+            case FLAME: AngelWings.FLAME.draw(feet, viewers); break;
+            case PHOENIX: PhoenixWings.draw(feet, viewers, age); break;
+            default: throw new AssertionError(visual);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onMove(PlayerMoveEvent event) {
+        EnumMap<Visual, Animation> active = animations.get(event.getPlayer().getUniqueId());
+        if (active == null) return;
+        Location from = event.getFrom(), to = event.getTo();
+        if (to != null && (from.getX() != to.getX() || from.getY() != to.getY() || from.getZ() != to.getZ())) {
+            for (Animation animation : active.values()) animation.moved = true;
+        }
     }
 
     private void stopIfEmpty() {
@@ -426,6 +520,7 @@ final class GlobalCosmetics implements Listener {
     void shutdown() {
         loading.clear();
         wearing.clear();
+        animations.clear();
         stopIfEmpty();
         HandlerList.unregisterAll(this);
     }

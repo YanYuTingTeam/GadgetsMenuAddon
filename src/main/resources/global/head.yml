@@ -1,0 +1,10 @@
+dfs:
+  name: '大法师'
+  desc1: '紫星立场+符文披风粒子特效'
+  desc2: '万物魔法，由我主宰！'
+  item:
+    material: ENCHANTED_BOOK
+  permission: 'gadgetsmenuaddon.global.head.dfs'
+  shop:
+    page: 4
+    position: 4

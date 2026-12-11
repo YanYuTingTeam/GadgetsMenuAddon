@@ -1,0 +1,63 @@
+hdcb:
+  name: '蝴蝶翅膀'
+  desc1: '粉色粒子特效'
+  desc2: '如同蜘蝶一般美丽 !'
+  item:
+    material: DYE
+    data: 9
+  permission: 'gadgetsmenuaddon.global.cloak.hdcb'
+  shop:
+    page: 1
+    position: 8
+hycb:
+  name: '火焰翅膀'
+  desc1: '火焰粒子特效'
+  desc2: '燃烧吧，我的羽翼！'
+  item:
+    material: BLAZE_POWDER
+  permission: 'gadgetsmenuaddon.global.cloak.hycb'
+  shop:
+    page: 1
+    position: 9
+hscb:
+  name: '红石翅膀'
+  desc1: '红石粒子特效'
+  desc2: '它闪着红光，好似烈焰 !'
+  item:
+    material: REDSTONE
+  permission: 'gadgetsmenuaddon.global.cloak.hscb'
+  shop:
+    page: 1
+    position: 10
+yxpf:
+  name: '英雄披风'
+  desc1: '红色被风+行云痕迹特效'
+  desc2: '我将拯救苍生！'
+  item:
+    material: BANNER
+    data: 1
+  permission: 'gadgetsmenuaddon.global.cloak.yxpf'
+  shop:
+    page: 1
+    position: 11
+bfzy:
+  name: '蝙蝠之翼'
+  desc1: '黑暗蝙蝙翅膀状粒子的特效'
+  desc2: '我的面具下是谁并不重要..'
+  item:
+    material: INK_SACK
+    data: 0
+  permission: 'gadgetsmenuaddon.global.cloak.bfzy'
+  shop:
+    page: 1
+    position: 12
+hfhzy:
+  name: '火凤凰之翼'
+  desc1: '特殊·火凤凰之翼'
+  desc2: '上古神兽火风凰湿磐重生时蜕下的火凤凰之翼'
+  item:
+    material: NETHER_STAR
+  permission: 'gadgetsmenuaddon.global.cloak.hfhzy'
+  shop:
+    page: 1
+    position: 13

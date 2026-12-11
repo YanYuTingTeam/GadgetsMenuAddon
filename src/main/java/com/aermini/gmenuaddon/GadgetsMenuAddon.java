@@ -45,7 +45,8 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
         } catch (IOException e) {
             getLogger().log(Level.WARNING, "无法补充 messages.yml 中的重载提示", e);
         }
-        for (String path : Arrays.asList("gui.yml", "messages.yml", "database.yml", "global/hat.yml", "global/gadget.yml", "gadgetsmenu/banners.yml",
+        for (String path : Arrays.asList("gui.yml", "messages.yml", "database.yml", "global/hat.yml", "global/gadget.yml",
+                "global/cloak.yml", "global/head.yml", "gadgetsmenu/banners.yml",
                 "gadgetsmenu/cloaks.yml", "gadgetsmenu/emotes.yml", "gadgetsmenu/gadgets.yml", "gadgetsmenu/hats.yml",
                 "gadgetsmenu/particles.yml", "gadgetsmenu/pets.yml", "gadgetsmenu/suits.yml")) {
             if (!new File(getDataFolder(), path).isFile()) saveResource(path, false);
