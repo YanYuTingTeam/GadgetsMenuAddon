@@ -1,0 +1,10 @@
+ylfw:
+  name: '引力符文'
+  desc1: '附魔符文粒子特效'
+  desc2: '博通经籍之人'
+  item:
+    material: ENCHANTING_TABLE
+  permission: 'gadgetsmenuaddon.global.gadget.ylfw'
+  shop:
+    page: 3
+    position: 2 # 本页 items.slots 中的第 2 个展示位

@@ -3,3 +3,16 @@ version: '${project.version}'
 author: AerMini
 main: com.aermini.gmenuaddon.GadgetsMenuAddon
 depend: [GadgetsMenu]
+softdepend: [Vault, ReMultiEconomy, LuckPerms]
+commands:
+  lizi:
+    description: 打开特效系统
+    usage: /lizi [open]
+  gadgetsmenuaddon:
+    aliases: [gma, gmenua]
+    description: 重载附属插件配置
+    usage: /gadgetsmenuaddon reload
+permissions:
+  gadgetsmenuaddon.reload:
+    description: 允许重载 GadgetsMenuAddon
+    default: op

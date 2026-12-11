@@ -1,0 +1,8 @@
+sdlm:
+  name: '圣诞礼帽'
+  desc1: '圣诞帽子状的特效'
+  desc2: '孩子们，来，发礼物咯！'
+  item:
+    material: REDSTONE
+    data: 0
+  permission: 'gadgetsmenuaddon.global.hat.sdlm'

@@ -1,0 +1,143 @@
+title: '[道具商城]'
+intro:
+  hats:
+    slot: 0 # 使用GadgetsMenu的hats物品图标
+    name: '&r帽子'
+    lore: [] # 无lore
+  particles:
+    slot: 1
+    name: '&r效果'
+    lore: []
+  suits:
+    slot: 2
+    name: '&r套装'
+    lore: []
+  pets:
+    slot: 3
+    name: '&r宠物'
+    lore: []
+  banners:
+    slot: 4
+    name: '&r旗帜'
+    lore: []
+  emotes:
+    slot: 5
+    name: '&r表情'
+    lore: []
+  gadgets:
+    slot: 6
+    name: '&r小玩意'
+    lore: []
+  cloaks:
+    slot: 7
+    name: '&r翅膀'
+    lore: []
+  close:
+    slot: 8
+    item: BARRIER
+    name: '&c关闭界面'
+  reset:
+    slot: 18
+    item: REDSTONE_TORCH
+    name: '&c取下所有特效'
+  toprev:
+    slot: 26
+    item: FEATHER
+    name: '&r上一页'
+  tomain:
+    slot: 35
+    item: FEATHER
+    name: '&r返回首页'
+  tonext:
+    slot: 44
+    item: FEATHER
+    name: '&r下一页'
+  glass:
+    slots: [9,10,11,12,13,14,15,16,17, 19,25, 28,34, 37,43, 45,46,47,48,49,50,51,52,53]
+    item: STAINED_GLASS_PANE
+    data: 15
+    name: '&r'
+
+items:
+  slots: [20,21,22,23,24, 29,30,31,32,33, 38,39,40,41,42]
+  levels:
+    0: # 品质等级
+      color: '&a'
+      name: '普通'
+      gadgetsid: 'Common' # 该品质在GadgetsMenu的ID
+    1:
+      color: '&9'
+      name: '稀有'
+      gadgetsid: 'Rare'
+    2:
+      color: '&5'
+      name: '史诗'
+      gadgetsid: 'Epic'
+    3:
+      color: '&6'
+      name: '传奇'
+      gadgetsid: 'Legendary'
+  tryresult:
+    gadgetsmenu:
+      success: # 可购买时
+        - '&r价格： &e{eco}'
+        - '&r限时： &b永久'
+        - ''
+        - '&a&l点击购买此道具！'
+        - '&a&l您还可以通过开启宝箱获得此道具！'
+      failed: # 余额不足以购买时
+        - '&r价格： &e{eco}'
+        - '&r限时： &b永久'
+        - ''
+        - '&c&l余额不足，无法购买！'
+        - '&c&l但您可以通过开启宝箱获得此道具！'
+      cannot-sign: # sign: true时
+        - ''
+        - '&c&l此道具仅能通过签到'
+        - '&c&l或开启宝箱获取！'
+      cannot-level: # level: true时
+        - ''
+        - '&c&l此道具仅能通过等级'
+        - '&c&l奖励或开启宝箱获取！'
+      cannot: # sign与level都为false时
+        - ''
+        - '&c&l此道具仅能通过活动'
+        - '&c&l或开启宝箱获取！'
+      canuse:
+        - '&r限时： &b永久'
+        - ''
+        - '&e&l点击装备此道具！'
+      alreadyuse:
+        - '&r限时： &b永久'
+        - ''
+        - '&a&l您已装备此道具！'
+  status:
+    locked: '&7状态：未解锁'
+    unlocked: '&a状态：已解锁'
+  eco: # 对应vault名
+    rme_bal: '&7{price}银币' # 配置loot时，若price使用的是eco.<vault>的键作为货币，则{eco}返回的是eco.<vault>的值
+    rme_gold: '&e{price}金币'
+  gadgetsmenu: # 来自gadgetsmenu的物品
+    name: '{levelcolor}{name}'
+    unlocked:
+      item: WOOL
+      data: 14
+    lore:
+    - ''
+    - '{status}' # 对应103行的status
+    - ''
+    - '&r品质： {level}'
+    - '{tryresult}'
+  global: # 来自本插件的物品
+    name: '&f&l{name}'
+    unlocked: # 未拥有时的物品材质. 拥有时，使用配置的item
+      item: DRY
+      data: 7
+    lore:
+    - ''
+    - '&e&l效果：&f&l{desc1}'
+    - '&e&l简介：&f&l{desc2}'
+    - ''
+    - '&a&l到期时间： &r&7{exptime}'
+command: 'lp user {player} permission set {permission} true' # 购买成功
+petname: '&b{player} pet'

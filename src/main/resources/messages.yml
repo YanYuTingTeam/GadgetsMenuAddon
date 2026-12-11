@@ -1,0 +1,9 @@
+successbuy: '购买{levelcolor}{name}成功' # 无levelcolor时 该占位符返回空string
+use: ' {player} 您已成功装备{levelcolor}{name}'
+cancel: '&c&l特效取消成功'
+lizitip: '&e使用&c&l/lizi open&e打开菜单'
+reload-usage: '&e使用 /gadgetsmenuaddon reload 重载配置。'
+reload-success: '&aGadgetsMenuAddon 配置已重载。'
+reload-failed: '&c重载失败，详情见服务器日志。'
+reload-busy: '&e正在重载配置。'
+no-permission: '&c你没有权限执行此命令。'

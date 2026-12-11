@@ -1,0 +1,61 @@
+# 第 1 页
+Heart:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.heart'
+Holiday Tree:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.holidaytree'
+Skull King:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.skullking'
+Snow Bunny:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.snowbunny'
+Reindeer:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.reindeer'
+Santa:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.santa'
+Holiday Wreath:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.holidaywreath'
+Guitar:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.guitar'
+Dino:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.dino'
+Redpool:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.redpool'
+Pengu:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.pengu'
+Pug:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.banners.pug'

@@ -1,0 +1,655 @@
+# 第 1 页
+Cow:
+  price:
+    vault: rme_bal
+    amount: 1500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.cow'
+Black Cat:
+  get:
+    level: true
+    sign: false
+  permission: 'gadgetsmenu.pets.blackcat'
+Baby Black Cat:
+  get:
+    level: true
+    sign: false
+  permission: 'gadgetsmenu.pets.babyblackcat'
+Black Rabbit:
+  price:
+    vault: rme_bal
+    amount: 2000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.blackrabbit'
+Baby Black Rabbit:
+  price:
+    vault: rme_bal
+    amount: 4000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyblackrabbit'
+Salt & Pepper Rabbit:
+  price:
+    vault: rme_bal
+    amount: 1500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.saltandpepperrabbit'
+Baby Salt & Pepper Rabbit:
+  price:
+    vault: rme_bal
+    amount: 3500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babysaltandpepperrabbit'
+Baby Cow:
+  price:
+    vault: rme_bal
+    amount: 3500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babycow'
+Chicken:
+  price:
+    vault: rme_bal
+    amount: 1500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.chicken'
+Baby Chicken:
+  price:
+    vault: rme_bal
+    amount: 3500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babychicken'
+Pig Zombie:
+  price:
+    vault: rme_gold
+    amount: 200
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.pigzombie'
+Baby Pig Zombie:
+  price:
+    vault: rme_gold
+    amount: 350
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babypigzombie'
+Silverfish:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.silverfish'
+Zombie:
+  price:
+    vault: rme_bal
+    amount: 4500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.zombie'
+Baby Zombie:
+  price:
+    vault: rme_bal
+    amount: 8800
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyzombie'
+
+# 第 2 页
+White Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.whiterabbit'
+Baby White Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babywhiterabbit'
+Black Sheep:
+  price:
+    vault: rme_gold
+    amount: 100
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.blacksheep'
+Baby Black Sheep:
+  price:
+    vault: rme_gold
+    amount: 120
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyblacksheep'
+Brown Sheep:
+  price:
+    vault: rme_bal
+    amount: 4500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.brownsheep'
+Baby Brown Sheep:
+  price:
+    vault: rme_bal
+    amount: 8800
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babybrownsheep'
+Orange Sheep:
+  price:
+    vault: rme_gold
+    amount: 100
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.orangesheep'
+Baby Orange Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyorangesheep'
+Pink Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.pinksheep'
+Baby Pink Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babypinksheep'
+White Sheep:
+  price:
+    vault: rme_bal
+    amount: 2500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.whitesheep'
+Baby White Sheep:
+  price:
+    vault: rme_bal
+    amount: 4000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babywhitesheep'
+Black Horse:
+  price:
+    vault: rme_bal
+    amount: 10000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.blackhorse'
+Baby Black Horse:
+  price:
+    vault: rme_bal
+    amount: 14000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyblackhorse'
+Creamy Horse:
+  price:
+    vault: rme_bal
+    amount: 12000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.creamyhorse'
+
+# 第 3 页
+Baby Creamy Horse:
+  price:
+    vault: rme_gold
+    amount: 140
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babycreamyhorse'
+White Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.whitehorse'
+Baby White Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babywhitehorse'
+Blacksmith Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.blacksmithvillager'
+Baby Blacksmith Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyblacksmithvillager'
+Farmer Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.farmervillager'
+Baby Farmer Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyfarmervillager'
+Priest Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.priestvillager'
+Baby Priest Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babypriestvillager'
+Spider:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.spider'
+Skeleton:
+  price:
+    vault: rme_bal
+    amount: 15000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.skeleton'
+Blaze:
+  price:
+    vault: rme_gold
+    amount: 1000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.blaze'
+Creeper:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.creeper'
+Gold Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.goldrabbit'
+Baby Gold Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babygoldrabbit'
+
+# 第 4 页
+Green Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.greensheep'
+Baby Green Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babygreensheep'
+Mushroom Cow:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.mushroomcow'
+Baby Mushroom Cow:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babymushroomcow'
+Wolf:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.wolf'
+Baby Wolf:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babywolf'
+Pig:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.pig'
+Baby Pig:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babypig'
+Endermite:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.endermite'
+Red Cat:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.redcat'
+Baby Red Cat:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyredcat'
+Blue Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.bluesheep'
+Baby Blue Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babybluesheep'
+Brown Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.brownhorse'
+Baby Brown Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babybrownhorse'
+
+# 第 5 页
+Powered Creeper:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.poweredcreeper'
+Golem:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.golem'
+Red Little Helper:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.redlittlehelper'
+Green Little Helper:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.greenlittlehelper'
+Siamese Cat:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.siamesecat'
+Baby Siamese Cat:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babysiamesecat'
+Wild Ocelot:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.wildocelot'
+Baby Wild Ocelot:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babywildocelot'
+Black & White Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.blackandwhiterabbit'
+Baby Black & White Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyblackandwhiterabbit'
+Brown Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.brownrabbit'
+Baby Brown Rabbit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babybrownrabbit'
+Cyan Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.cyansheep'
+Baby Cyan Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babycyansheep'
+Gray Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.graysheep'
+
+# 第 6 页
+Baby Gray Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babygraysheep'
+Light Blue Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.lightbluesheep'
+Baby Light Blue Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babylightbluesheep'
+Lime Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.limesheep'
+Baby Lime Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babylimesheep'
+Magenta Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.magentasheep'
+Baby Magenta Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babymagentasheep'
+Purple Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.purplesheep'
+Baby Purple Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babypurplesheep'
+Red Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.redsheep'
+Baby Red Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyredsheep'
+Silver Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.silversheep'
+Baby Silver Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babysilversheep'
+Yellow Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.yellowsheep'
+Baby Yellow Sheep:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyyellowsheep'
+
+# 第 7 页
+Chestnut Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.chestnuthorse'
+Baby Chestnut Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babychestnuthorse'
+Dark Brown Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.darkbrownhorse'
+Baby Dark Brown Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babydarkbrownhorse'
+Gray Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.grayhorse'
+Baby Gray Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babygrayhorse'
+Donkey:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.donkey'
+Baby Donkey:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babydonkey'
+Mule:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.mule'
+Baby Mule:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babymule'
+Skeleton Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.skeletonhorse'
+Baby Skeleton Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyskeletonhorse'
+Undead Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.undeadhorse'
+Baby Undead Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyundeadhorse'
+Butcher Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.butchervillager'
+
+# 第 8 页
+Baby Butcher Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babybutchervillager'
+Librarian Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.librarianvillager'
+Baby Librarian Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babylibrarianvillager'
+Zombie Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.zombievillager'
+Baby Zombie Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.babyzombievillager'
+Witch:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.witch'
+Cave Spider:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.cavespider'
+Wither Skeleton:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.pets.witherskeleton'

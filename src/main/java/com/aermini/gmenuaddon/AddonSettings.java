@@ -1,0 +1,105 @@
+package com.aermini.gmenuaddon;
+
+import java.io.File;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
+
+/** Reads a complete set before replacing the configuration used by open menus and players. */
+final class AddonSettings {
+    final YamlConfiguration config;
+    final YamlConfiguration gui;
+    final YamlConfiguration messages;
+    final YamlConfiguration database;
+    final Map<String, YamlConfiguration> globals;
+    final Map<String, YamlConfiguration> categories;
+
+    AddonSettings(File directory) throws IOException {
+        config = read(new File(directory, "config.yml"));
+        // Keep the same fallback for missing shop settings as JavaPlugin.getConfig().
+        try (InputStream resource = AddonSettings.class.getResourceAsStream("/config.yml")) {
+            if (resource != null) {
+                config.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(resource, StandardCharsets.UTF_8)));
+            }
+        }
+        gui = read(new File(directory, "gui.yml"));
+        messages = read(new File(directory, "messages.yml"));
+        database = read(new File(directory, "database.yml"));
+        globals = readDirectory(new File(directory, "global"));
+        categories = readDirectory(new File(directory, "gadgetsmenu"));
+        if (!config.isConfigurationSection("intro") || Items.slots(config, "items.slots", 54).isEmpty()) {
+            throw new IOException("config.yml 需要配置 intro 和有效的 items.slots");
+        }
+    }
+
+    // Existing installations predate the admin command. Append only its missing keys on upgrade,
+    // keeping comments, translations and explicitly empty values in the administrator's file.
+    static void upgradeMessages(File directory) throws IOException {
+        File file = new File(directory, "messages.yml");
+        if (!file.isFile()) return;
+        YamlConfiguration current = read(file);
+        StringBuilder additions = new StringBuilder();
+        try (BufferedReader defaults = new BufferedReader(new InputStreamReader(
+                AddonSettings.class.getResourceAsStream("/messages.yml"), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = defaults.readLine()) != null) {
+                int colon = line.indexOf(':');
+                if (colon < 0) continue;
+                String key = line.substring(0, colon);
+                if ((key.startsWith("reload-") || key.equals("no-permission")) && !current.contains(key)) {
+                    additions.append(line).append('\n');
+                }
+            }
+        }
+        if (additions.length() == 0) return;
+        Path path = file.toPath();
+        String original = new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
+        Path tmp = Files.createTempFile(path.getParent(), "messages-", ".tmp");
+        try {
+            Files.write(tmp, (original + (original.endsWith("\n") ? "" : "\n") + additions).getBytes(StandardCharsets.UTF_8));
+            try {
+                Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(tmp);
+        }
+    }
+
+    private static Map<String, YamlConfiguration> readDirectory(File directory) throws IOException {
+        File[] files = directory.listFiles(file -> file.isFile()
+                && file.getName().toLowerCase(Locale.ROOT).endsWith(".yml"));
+        if (files == null) throw new IOException("无法读取目录 " + directory);
+        Arrays.sort(files, Comparator.comparing(File::getName));
+        Map<String, YamlConfiguration> result = new LinkedHashMap<>();
+        for (File file : files) {
+            String name = file.getName();
+            result.put(name.substring(0, name.length() - 4).toLowerCase(Locale.ROOT), read(file));
+        }
+        return result;
+    }
+
+    private static YamlConfiguration read(File file) throws IOException {
+        YamlConfiguration yaml = new YamlConfiguration();
+        try {
+            yaml.load(file);
+        } catch (InvalidConfigurationException e) {
+            throw new IOException("YAML 格式错误：" + file, e);
+        }
+        return yaml;
+    }
+}

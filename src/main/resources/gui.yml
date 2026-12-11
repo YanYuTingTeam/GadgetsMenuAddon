@@ -1,0 +1,59 @@
+mainpage:
+  title: '             &c&l[- 特效系统- ]'
+  slot: 27
+  close:
+    slot: 8
+    item: BARRIER
+    name: '&c&l关闭菜单'
+  gadget:
+    slot: 11
+    item: IRON_BLOCK
+    name: '&f&l玩具' # groupname
+  hat:
+    slot: 12
+    item: GOLD_BLOCK
+    name: '&9&l帽子' # groupname
+  cloak:
+    slot: 13
+    item: DIAMOND_BLOCK
+    name: '&5&l翅膀' # groupname
+  foot:
+    slot: 14
+    item: EMERALD_BLOCK
+    name: '&6&l足迹' # groupname
+  head:
+    slot: 15
+    item: REDSTONE_BLOCK
+    name: '&c&l光环' # groupname
+  cancel:
+    slot: 18
+    item: STAINED_GLASS
+    data: 14
+    name: '&c&l取消佩戴'
+subgui:
+  title: '{groupname} &7&o({page}/{total})'
+  slot: 36
+  slots: [10,11,12,13,14,15,16, 19,20,21,22,23,24,25]
+  groupitem:
+    slot: 0
+  tomain:
+    slot: 31
+    item: TRIPWIRE_HOOK
+    name: '&f&l主菜单'
+  close:
+    slot: 8
+    item: BARRIER
+    name: '&c&l关闭菜单'
+  cancel:
+    slot: 27
+    item: STAINED_GLASS
+    data: 14
+    name: '&c&l取消佩戴'
+  global:
+    name: '&f&l{name}'
+    lore:
+      - ''
+      - '&e&l效果：&f&l{desc1}'
+      - '&e&l简介：&f&l{desc2}'
+      - ''
+      - '&a&l到期时间： &r&7{exptime}'

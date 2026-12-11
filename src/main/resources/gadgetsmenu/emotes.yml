@@ -1,0 +1,51 @@
+# 第 1 页
+Smile:
+  price:
+    vault: rme_bal
+    amount: 1800
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.emotes.smile'
+Cool:
+  price:
+    vault: rme_bal
+    amount: 1800
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.emotes.cool'
+Wink:
+  price:
+    vault: rme_bal
+    amount: 3600
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.emotes.wink'
+Grin:
+  price:
+    vault: rme_gold
+    amount: 60
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.emotes.grin'
+Surprised:
+  price:
+    vault: rme_gold
+    amount: 60
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.emotes.surprised'
+Cry:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.emotes.cry'
+Sleepy:
+  get:
+    level: true
+    sign: false
+  permission: 'gadgetsmenu.emotes.sleepy'

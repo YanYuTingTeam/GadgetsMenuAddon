@@ -1,0 +1,118 @@
+# 第 1 页
+Water Splash:
+  price:
+    vault: rme_gold
+    amount: 240
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.watersplash'
+Magic Crit:
+  price:
+    vault: rme_bal
+    amount: 11000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.magiccrit'
+Witch Spell:
+  price:
+    vault: rme_gold
+    amount: 300
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.witchspell'
+Town Aura:
+  price:
+    vault: rme_bal
+    amount: 8800
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.townaura'
+Note:
+  price:
+    vault: rme_gold
+    amount: 400
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.note'
+Enchantment Table:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.enchantment'
+Smoke:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.smoke'
+Drip Lava:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.driplava'
+Drip Water:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.dripwater'
+Crit:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.crit'
+Spell:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.spell'
+Instant Spell:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.instantspell'
+Mob Spell:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.mobspell'
+Angry Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.angryvillager'
+Happy Villager:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.happyvillager'
+
+# 第 2 页
+Portal:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.portal'
+Flame:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.flame'
+Redstone:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.redstone'
+Heart:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.heart'
+Fireworks Spark:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.particles.fireworkspark'

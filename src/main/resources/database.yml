@@ -1,0 +1,17 @@
+# sqlite 使用本地文件。mysql 和 mariadb 共用下方的连接设置。
+type: sqlite
+sqlite:
+  file: global-cosmetics.db
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  database: minecraft
+  username: minecraft
+  password: ''
+  # disabled、trust、verify-ca 或 verify-full。MySQL 8 的 caching_sha2_password 首次登录
+  # 可能需要 TLS。服务端证书受信任时可用 verify-full 校验主机名与证书。
+  ssl-mode: disabled
+pool:
+  # MySQL / MariaDB 的连接上限。SQLite 固定使用一个连接。
+  maximum-size: 4
+  connection-timeout-ms: 3000

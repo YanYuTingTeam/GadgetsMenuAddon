@@ -1,0 +1,171 @@
+# 第 1 页
+DJ Booth:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.djbooth'
+MobGun:
+  price:
+    vault: rme_bal
+    amount: 36000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.mobgun'
+Paintball Gun:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.paintballgun'
+Melon Launcher:
+  price:
+    vault: rme_gold
+    amount: 600
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.melonlauncher'
+Kookie Fountain:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.kookiefountain'
+Diamond Shower:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.diamondshower'
+Cryotube:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.cryotube'
+Dracula:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.dracula'
+When Pigs Fly:
+  price:
+    vault: rme_bal
+    amount: 18000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.whenpigsfly'
+Exploding Sheep:
+  price:
+    vault: rme_bal
+    amount: 16000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.explodingsheep'
+Bat Launcher:
+  price:
+    vault: rme_gold
+    amount: 500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.batlauncher'
+Teleport Stick:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.teleportstick'
+Paint Trail:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.painttrail'
+Rocket:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.rocket'
+Radio:
+  price:
+    vault: rme_bal
+    amount: 24000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.radio'
+
+# 第 2 页
+Railgun:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.railgun'
+CATapult:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.catapult'
+Creeper Astronaut:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.creeperastronaut'
+Cowboy:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.cowboy'
+Fire Trail:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.firetrail'
+Parachute:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.parachute'
+Let It Snow:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.letitsnow'
+Explosive Bow:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.explosivebow'
+Pyromaniac:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.pyromaniac'
+Gold Fountain:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.goldfountain'
+Kawarimi No Jutsu:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.kawariminojutsu'
+Ghosts:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.ghosts'
+Party Popper:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.partypopper'
+Poop Bomb:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.poopbomb'
+TNT Fountain:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.gadgets.tntfountain'

@@ -1,0 +1,39 @@
+# 第 1 页
+Superhero:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.cloaks.superhero'
+Mystical:
+  price:
+    vault: rme_gold
+    amount: 1000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.cloaks.mystical'
+Firewings:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.cloaks.firewings'
+Vampire Wings:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.cloaks.vampirewings'
+Archangel:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.cloaks.archangel'
+Shaman:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.cloaks.shaman'
+Firerings:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.cloaks.firerings'

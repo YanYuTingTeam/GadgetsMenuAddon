@@ -1,0 +1,738 @@
+# 第 1 页
+Hamburger:
+  price:
+    vault: rme_bal
+    amount: 4500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.hamburger'
+Smile:
+  price:
+    vault: rme_bal
+    amount: 1500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.smile'
+Big Smile:
+  get:
+    level: true
+    sign: false
+  permission: 'gadgetsmenu.hats.bigsmile'
+Mustache:
+  get:
+    level: true
+    sign: false
+  permission: 'gadgetsmenu.hats.mustache'
+Fall In Love:
+  get:
+    level: true
+    sign: false
+  permission: 'gadgetsmenu.hats.fallinlove'
+Blaze:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.blaze'
+Slime:
+  price:
+    vault: rme_bal
+    amount: 8500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.slime'
+Chocolate Donut:
+  price:
+    vault: rme_bal
+    amount: 6000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.chocolatedonut'
+Sandwich:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.sandwich'
+Computer:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.computer'
+Scared:
+  price:
+    vault: rme_bal
+    amount: 1800
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.scared'
+Angel:
+  price:
+    vault: rme_gold
+    amount: 30
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.angel'
+Sad:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.sad'
+Cool:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.cool'
+Dead:
+  price:
+    vault: rme_bal
+    amount: 1500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.dead'
+
+# 第 2 页
+Cave Spider:
+  price:
+    vault: rme_bal
+    amount: 8500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.cavespider'
+Chicken:
+  price:
+    vault: rme_bal
+    amount: 6000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.chicken'
+Pig:
+  price:
+    vault: rme_bal
+    amount: 6000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.pig'
+Cow:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.cow'
+Horse:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.horse'
+Bird:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.bird'
+Bonnie:
+  price:
+    vault: rme_gold
+    amount: 200
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.bonnie'
+Doge:
+  price:
+    vault: rme_gold
+    amount: 200
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.doge'
+Koala:
+  get:
+    level: false
+    sign: true
+  permission: 'gadgetsmenu.hats.koala'
+Ferret:
+  price:
+    vault: rme_gold
+    amount: 160
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.ferret'
+Cactus:
+  price:
+    vault: rme_bal
+    amount: 8500
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.cactus'
+Snowglobe:
+  price:
+    vault: rme_gold
+    amount: 200
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.snowglobe'
+Astronaut:
+  price:
+    vault: rme_gold
+    amount: 240
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.astronaut'
+White Wizard:
+  price:
+    vault: rme_bal
+    amount: 12000
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.whitewizard'
+Scarecrow:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.scarecrow'
+
+# 第 3 页
+Sloth:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.sloth'
+Gold Steve:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.goldstevehead'
+Diamond Steve:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.diamondstevehead'
+Emerald Steve:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.emeraldstevehead'
+Enderman:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.enderman'
+Ocelot:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.ocelot'
+Ender Dragon:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.enderdragon'
+Pig Zombie:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.pigzombie'
+Squid:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.squid'
+Poke Ball:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.pokeball'
+Mario:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.mario'
+Freddy Fazbear:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.freddyfazbear'
+Jake:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.jake'
+Polar Bear:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.polarbear'
+Bee:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.bee'
+
+# 第 4 页
+Derp:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.derp'
+Canada:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.canada'
+Chile:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.chile'
+Neutral:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.neutral'
+Embarrassed:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.embarrassed'
+England:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.england'
+Germany:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.germany'
+Italy:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.italy'
+Monaco:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.monaco'
+Netherlands:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.netherlands'
+Norway:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.norway'
+Surprised:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.surprised'
+Sweden:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.sweden'
+United States:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.unitedstates'
+Wink:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.wink'
+
+# 第 5 页
+France:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.france'
+Letter-A:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_a'
+Letter-B:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_b'
+Letter-C:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_c'
+Letter-D:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_d'
+Letter-E:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_e'
+Letter-F:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_f'
+Letter-G:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_g'
+Letter-H:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_h'
+Letter-I:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_i'
+Letter-J:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_j'
+Letter-K:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_k'
+Letter-L:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_l'
+Singapore:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.singapore'
+Spain:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.spain'
+
+# 第 6 页
+Letter-M:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_m'
+Letter-N:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_n'
+Letter-O:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_o'
+Letter-P:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_p'
+Letter-Q:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_q'
+Letter-R:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_r'
+Letter-S:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_s'
+Letter-T:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_t'
+Letter-U:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_u'
+Letter-V:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_v'
+Letter-W:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_w'
+Letter-X:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_x'
+Letter-Y:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_y'
+Letter-Z:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.letter_z'
+Number-0:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_0'
+
+# 第 7 页
+Clownfish:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.clownfish'
+Number-1:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_1'
+Number-2:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_2'
+Number-3:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_3'
+Number-4:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_4'
+Number-5:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_5'
+Number-6:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_6'
+Number-7:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_7'
+Number-8:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_8'
+Number-9:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.number_9'
+Symbol-Exclamation:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.symbol_exclamation'
+Symbol-Plus:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.symbol_plus'
+Symbol-Pound-Key:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.symbol_poundkey'
+Symbol-Question:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.symbol_question'
+Walrus:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.walrus'
+
+# 第 8 页
+Cheese:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.cheese'
+Demon Knight:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.demonknight'
+Duck:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.duck'
+Earth:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.earth'
+Elephant:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.elephant'
+Mars:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.mars'
+Miner:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.miner'
+Minotaur:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.minotaur'
+Monk:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.monk'
+Monkey:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.monkey'
+Mummy:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.mummy'
+Orc:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.orc'
+Otter:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.otter'
+Penguin:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.penguin'
+Toaster:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.toaster'
+
+# 第 9 页
+Candy Cane:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.candycane'
+Fox:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.fox'
+Ghast:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.ghast'
+Ghost:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.ghost'
+Gorilla:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.gorilla'
+Odin:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.odin'
+Owl:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.owl'
+Panda:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.panda'
+Pirate:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.pirate'
+Pug:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.pug'
+Reindeer:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.reindeer'
+Shulker:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.shulker'
+Snowman:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.snowman'
+Wood Elf:
+  get:
+    level: false
+    sign: false
+  permission: 'gadgetsmenu.hats.woodelf'
