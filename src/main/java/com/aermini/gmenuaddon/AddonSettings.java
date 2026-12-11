@@ -15,6 +15,8 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Predicate;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -68,18 +70,26 @@ final class AddonSettings {
         appendConfiguration(file.toPath(), additions.toString());
     }
 
-    static void upgradeHeadEffects(File directory) throws IOException {
-        File file = new File(directory, "global/head.yml");
+    static void upgradeGlobalEffects(File directory) throws IOException {
+        upgradeEffects(directory, "global/head.yml", item -> item.isString("native-particle"));
+        upgradeEffects(directory, "global/gadget.yml",
+                item -> Arrays.asList("qq", "dyyj", "666", "ydd").contains(item.getName()));
+    }
+
+    private static void upgradeEffects(File directory, String resource,
+                                       Predicate<ConfigurationSection> added) throws IOException {
+        File file = new File(directory, resource);
         if (!file.isFile()) return;
         YamlConfiguration current = read(file);
         if (current.getInt("config-version") >= 2) return;
         YamlConfiguration additions = new YamlConfiguration();
         try (InputStreamReader reader = new InputStreamReader(
-                AddonSettings.class.getResourceAsStream("/global/head.yml"), StandardCharsets.UTF_8)) {
+                AddonSettings.class.getResourceAsStream("/" + resource), StandardCharsets.UTF_8)) {
             YamlConfiguration defaults = YamlConfiguration.loadConfiguration(reader);
             for (String key : defaults.getKeys(false)) {
-                if (defaults.isString(key + ".native-particle") && !current.contains(key)) {
-                    for (String field : defaults.getConfigurationSection(key).getKeys(true)) {
+                ConfigurationSection item = defaults.getConfigurationSection(key);
+                if (item != null && added.test(item) && !current.contains(key)) {
+                    for (String field : item.getKeys(true)) {
                         String path = key + "." + field;
                         if (!defaults.isConfigurationSection(path)) additions.set(path, defaults.get(path));
                     }

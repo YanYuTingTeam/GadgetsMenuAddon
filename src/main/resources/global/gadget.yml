@@ -1,3 +1,14 @@
+config-version: 2
+qq:
+  name: '气球'
+  desc1: '气球粒子特效'
+  desc2: '像孩子一样牵着气球'
+  item:
+    material: LEASH
+  permission: 'gadgetsmenuaddon.global.gadget.qq'
+  shop:
+    page: 3
+    position: 1
 ylfw:
   name: '引力符文'
   desc1: '附魔符文粒子特效'
@@ -8,3 +19,34 @@ ylfw:
   shop:
     page: 3
     position: 2 # 本页 items.slots 中的第 2 个展示位
+dyyj:
+  name: '多云雨季'
+  desc1: '多云+雨水粒子特效'
+  desc2: '下雨天...好想你'
+  item:
+    material: WATER_BUCKET
+  permission: 'gadgetsmenuaddon.global.gadget.dyyj'
+  shop:
+    page: 3
+    position: 3
+'666':
+  name: '666'
+  desc1: '666字符状的粒子特效'
+  desc2: '老铁，双击666!'
+  item:
+    material: FIREWORK
+  permission: 'gadgetsmenuaddon.global.gadget.666'
+  shop:
+    page: 3
+    position: 4
+ydd:
+  name: '云朵朵'
+  desc1: '云雾特效'
+  desc2: '看天上！白云一朵朵~'
+  item:
+    material: WOOL
+    data: 0
+  permission: 'gadgetsmenuaddon.global.gadget.ydd'
+  shop:
+    page: 3
+    position: 5

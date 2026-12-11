@@ -52,7 +52,7 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
             if (!new File(getDataFolder(), path).isFile()) saveResource(path, false);
         }
         try {
-            AddonSettings.upgradeHeadEffects(getDataFolder());
+            AddonSettings.upgradeGlobalEffects(getDataFolder());
             settings = new AddonSettings(getDataFolder());
         } catch (IOException e) {
             throw new IllegalStateException("无法加载附属插件配置", e);

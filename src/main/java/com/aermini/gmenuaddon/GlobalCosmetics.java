@@ -39,6 +39,10 @@ final class GlobalCosmetics implements Listener {
     private enum Visual {
         SANTA_HAT("hat", "sdlm", 4),
         GRAVITY_RUNES("gadget", "ylfw", 1),
+        CLOUD("gadget", "ydd", 4),
+        RAIN_CLOUD("gadget", "dyyj", 4),
+        DIGITS("gadget", "666", 4),
+        BALLOON("gadget", "qq", 4),
         HERO("cloak", "yxpf", 5),
         BAT("cloak", "bfzy", 7),
         BUTTERFLY("cloak", "hdcb", 7),
@@ -492,6 +496,19 @@ final class GlobalCosmetics implements Listener {
         if (entry.particle != null) {
             if (animation.nativeFrame == null) animation.nativeFrame = entry.particle.bind(owner);
             animation.nativeFrame.run();
+            return;
+        }
+        if ("gadget".equals(visual.group)) {
+            Location eye = owner.getEyeLocation();
+            List<Player> viewers = nearbyViewers(owner, eye);
+            if (viewers.isEmpty()) return;
+            switch (visual) {
+                case CLOUD:
+                case RAIN_CLOUD: CloudToys.draw(eye, viewers, age, visual == Visual.RAIN_CLOUD); break;
+                case DIGITS: BalloonAndDigits.drawDigits(eye, viewers, age); break;
+                case BALLOON: BalloonAndDigits.drawBalloon(eye, viewers, age); break;
+                default: throw new AssertionError(visual);
+            }
             return;
         }
         // Native cloak shapes skip the next frame after movement. The phoenix follows its wearer in flight.
