@@ -27,6 +27,7 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
     private NativeGadgets nativeMenu;
     private PetNames petNames;
     private GlobalCosmetics global;
+    private ExtraTrailEquipment extraTrails;
     private CosmeticShop shop;
     private ShopPurchases purchases;
     private CosmeticStateStore stateStore;
@@ -46,13 +47,14 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
             getLogger().log(Level.WARNING, "无法补充 messages.yml 中的重载提示", e);
         }
         for (String path : Arrays.asList("gui.yml", "messages.yml", "database.yml", "global/hat.yml", "global/gadget.yml",
-                "global/cloak.yml", "global/head.yml", "global/foot.yml", "gadgetsmenu/banners.yml",
+                "global/cloak.yml", "global/head.yml", "global/foot.yml", "extra/foot.yml", "gadgetsmenu/banners.yml",
                 "gadgetsmenu/cloaks.yml", "gadgetsmenu/emotes.yml", "gadgetsmenu/gadgets.yml", "gadgetsmenu/hats.yml",
                 "gadgetsmenu/particles.yml", "gadgetsmenu/pets.yml", "gadgetsmenu/suits.yml")) {
             if (!new File(getDataFolder(), path).isFile()) saveResource(path, false);
         }
         try {
             AddonSettings.upgradeGlobalEffects(getDataFolder());
+            AddonSettings.upgradeExtraFoot(getDataFolder());
             settings = new AddonSettings(getDataFolder());
         } catch (IOException e) {
             throw new IllegalStateException("无法加载附属插件配置", e);
@@ -61,7 +63,10 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
         stateStore = new CosmeticStateStore(this, settings.database);
         purchases = new ShopPurchases(this);
         global = new GlobalCosmetics(this, stateStore, settings);
-        shop = new CosmeticShop(this, nativeMenu, global, purchases, settings);
+        extraTrails = new ExtraTrailEquipment(this, stateStore);
+        extraTrails.reload(new ExtraFootprints(settings.extraFoot), settings);
+        extraTrails.restoreOnline();
+        shop = new CosmeticShop(this, nativeMenu, global, extraTrails, purchases, settings);
         petNames = new PetNames(this, nativeMenu);
         getServer().getPluginManager().registerEvents(this, this);
     }
@@ -111,7 +116,8 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
     private void prepareReload(CommandSender sender, AddonSettings next) {
         try {
             NativeGadgets nextNative = new NativeGadgets(this);
-            CosmeticShop nextShop = new CosmeticShop(this, nextNative, global, purchases, next);
+            ExtraFootprints nextExtra = new ExtraFootprints(next.extraFoot);
+            CosmeticShop nextShop = new CosmeticShop(this, nextNative, global, extraTrails, purchases, next);
             stateStore.reconfigure(next.database).whenComplete((changed, error) -> onMainThread(() -> {
                 if (error != null) {
                     reloadFailed(sender, error);
@@ -119,11 +125,15 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
                 }
                 closeMenus();
                 global.reload(next);
+                extraTrails.reload(nextExtra, next);
                 settings = next;
                 nativeMenu = nextNative;
                 shop = nextShop;
                 petNames.reload(nextNative);
-                if (changed) global.restoreOnline();
+                if (changed) {
+                    global.restoreOnline();
+                    extraTrails.restoreOnline();
+                }
                 reloading = false;
                 sendMessage(sender, "reload-success", "", "");
             }));
@@ -181,6 +191,7 @@ public final class GadgetsMenuAddon extends JavaPlugin implements Listener {
     public void onDisable() {
         stopping = true;
         if (global != null) global.shutdown();
+        if (extraTrails != null) extraTrails.close();
         if (purchases != null) purchases.shutdown();
         if (stateStore != null) stateStore.close();
         openingShop.clear();

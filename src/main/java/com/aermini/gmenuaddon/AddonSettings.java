@@ -26,6 +26,7 @@ final class AddonSettings {
     final YamlConfiguration gui;
     final YamlConfiguration messages;
     final YamlConfiguration database;
+    final YamlConfiguration extraFoot;
     final Map<String, YamlConfiguration> globals;
     final Map<String, YamlConfiguration> categories;
 
@@ -40,6 +41,7 @@ final class AddonSettings {
         gui = read(new File(directory, "gui.yml"));
         messages = read(new File(directory, "messages.yml"));
         database = read(new File(directory, "database.yml"));
+        extraFoot = read(new File(directory, "extra/foot.yml"));
         globals = readDirectory(new File(directory, "global"));
         categories = readDirectory(new File(directory, "gadgetsmenu"));
         if (!config.isConfigurationSection("intro") || Items.slots(config, "items.slots", 54).isEmpty()) {
@@ -77,6 +79,22 @@ final class AddonSettings {
         upgradeEffects(directory, "global/foot.yml", item -> true);
     }
 
+    static void upgradeExtraFoot(File directory) throws IOException {
+        File file = new File(directory, "extra/foot.yml");
+        YamlConfiguration current = read(file);
+        if (current.getInt("config-version") >= 2) return;
+        try (InputStreamReader reader = new InputStreamReader(
+                AddonSettings.class.getResourceAsStream("/extra/foot.yml"), StandardCharsets.UTF_8)) {
+            YamlConfiguration defaults = YamlConfiguration.loadConfiguration(reader);
+            // Fill missing fields inside existing entries as well (the original example has no shop section).
+            for (String path : defaults.getKeys(true)) {
+                if (!defaults.isConfigurationSection(path) && !current.contains(path)) current.set(path, defaults.get(path));
+            }
+            current.set("config-version", 2);
+            writeConfiguration(file.toPath(), current.saveToString());
+        }
+    }
+
     private static void upgradeEffects(File directory, String resource,
                                        Predicate<ConfigurationSection> added) throws IOException {
         File file = new File(directory, resource);
@@ -104,9 +122,13 @@ final class AddonSettings {
     // Append missing defaults atomically, preserving the administrator's text and comments.
     private static void appendConfiguration(Path path, String additions) throws IOException {
         String original = new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
+        writeConfiguration(path, original + (original.endsWith("\n") ? "" : "\n") + additions);
+    }
+
+    private static void writeConfiguration(Path path, String contents) throws IOException {
         Path tmp = Files.createTempFile(path.getParent(), "upgrade-", ".tmp");
         try {
-            Files.write(tmp, (original + (original.endsWith("\n") ? "" : "\n") + additions).getBytes(StandardCharsets.UTF_8));
+            Files.write(tmp, contents.getBytes(StandardCharsets.UTF_8));
             try {
                 Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
             } catch (AtomicMoveNotSupportedException e) {

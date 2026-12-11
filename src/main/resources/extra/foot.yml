@@ -1,6 +1,123 @@
+config-version: 2
+chkwzj:
+  item:
+    material: DIAMOND_ORE
+  name: '&e彩虹-矿物足迹'
+  permission: 'gadgetsmenuaddon.extra.foot.chkwzj'
+  shop:
+    page: 2
+    position: 6
+  palette:
+    materials: [IRON_ORE, GOLD_ORE, DIAMOND_ORE, LAPIS_ORE, REDSTONE_ORE, EMERALD_ORE]
+chblzj:
+  item:
+    material: STAINED_GLASS
+    data: 6
+  name: '&e彩虹-玻璃足迹'
+  permission: 'gadgetsmenuaddon.extra.foot.chblzj'
+  shop:
+    page: 2
+    position: 7
+  palette:
+    data: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+chntzj:
+  item:
+    material: STAINED_CLAY
+    data: 6
+  name: '&e彩虹-粘土足迹'
+  permission: 'gadgetsmenuaddon.extra.foot.chntzj'
+  shop:
+    page: 2
+    position: 8
+  palette:
+    data: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+chymzj:
+  item:
+    material: WOOL
+    data: 6
+  name: '&e彩虹-羊毛足迹'
+  permission: 'gadgetsmenuaddon.extra.foot.chymzj'
+  shop:
+    page: 2
+    position: 9
+  palette:
+    data: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+chtjzk:
+  item:
+    material: DIAMOND_BLOCK
+  name: '&e彩虹-铁金钻块'
+  permission: 'gadgetsmenuaddon.extra.foot.chtjzk'
+  shop:
+    page: 2
+    position: 10
+  palette:
+    materials: [IRON_BLOCK, GOLD_BLOCK, DIAMOND_BLOCK]
+tsjy:
+  item:
+    material: BEDROCK
+  name: '&3特殊-基岩'
+  permission: 'gadgetsmenuaddon.extra.foot.tsjy'
+  shop:
+    page: 2
+    position: 11
+tszsk:
+  item:
+    material: DIAMOND_BLOCK
+  name: '&3特殊-钻石块'
+  permission: 'gadgetsmenuaddon.extra.foot.tszsk'
+  shop:
+    page: 2
+    position: 12
+ptblzj:
+  item:
+    material: GLASS
+  name: '&a普通-玻璃足迹'
+  permission: 'gadgetsmenuaddon.extra.foot.ptblzj'
+  shop:
+    page: 2
+    position: 13
+ptcsym:
+  item:
+    material: WOOL
+    data: 1
+  name: '&a普通-橙色羊毛'
+  permission: 'gadgetsmenuaddon.extra.foot.ptcsym'
+  shop:
+    page: 2
+    position: 14
 ptphsym:
   item:
     material: WOOL
     data: 2
   name: '&a普通-品红色羊毛'
   permission: 'gadgetsmenuaddon.extra.foot.ptphsym'
+  shop:
+    page: 2
+    position: 15
+ptdlsym:
+  item:
+    material: WOOL
+    data: 3
+  name: '&a普通-淡蓝色羊毛'
+  permission: 'gadgetsmenuaddon.extra.foot.ptdlsym'
+  shop:
+    page: 3
+    position: 1
+ptlsym:
+  item:
+    material: WOOL
+    data: 13
+  name: '&a普通-绿色羊毛'
+  permission: 'gadgetsmenuaddon.extra.foot.ptlsym'
+  shop:
+    page: 3
+    position: 2
+ptfhsym:
+  item:
+    material: WOOL
+    data: 6
+  name: '&a普通-粉红色羊毛'
+  permission: 'gadgetsmenuaddon.extra.foot.ptfhsym'
+  shop:
+    page: 3
+    position: 3

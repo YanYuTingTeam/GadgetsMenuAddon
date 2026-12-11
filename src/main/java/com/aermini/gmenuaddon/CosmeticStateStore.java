@@ -32,6 +32,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 final class CosmeticStateStore implements AutoCloseable {
     private static final long RETRY_MILLIS = 5000;
+    // EXTRA uses the same durable, per-slot journal, independently of GLOBAL's whole-player reset.
+    static final String EXTRA_FOOT_SLOT = "extra:foot";
     private final Path folder;
     private final Logger log;
     private final ScheduledThreadPoolExecutor worker;
@@ -69,11 +71,12 @@ final class CosmeticStateStore implements AutoCloseable {
             String readSelections = "SELECT revision,group_key,cosmetic_id,1 AS whole_player FROM "
                     + CosmeticDatabase.TABLE + " WHERE player_uuid=? UNION ALL "
                     + "SELECT revision,group_key,cosmetic_id,0 FROM " + CosmeticDatabase.GROUP_TABLE
-                    + " WHERE player_uuid=? ORDER BY revision";
+                    + " WHERE player_uuid=? AND group_key<>? ORDER BY revision";
             try (Connection db = active.connection();
                  PreparedStatement read = db.prepareStatement(readSelections)) {
                 read.setString(1, player.toString());
                 read.setString(2, player.toString());
+                read.setString(3, EXTRA_FOOT_SLOT);
                 Map<String, String> selected = new LinkedHashMap<>();
                 try (ResultSet rs = read.executeQuery()) {
                     while (rs.next()) {
@@ -86,6 +89,24 @@ final class CosmeticStateStore implements AutoCloseable {
                     }
                 }
                 return selected;
+            }
+        });
+    }
+
+    CompletableFuture<String> loadExtraFoot(UUID player) {
+        return submit(() -> {
+            active.recover();
+            active.flush();
+            try (Connection db = active.connection();
+                 PreparedStatement read = db.prepareStatement("SELECT revision,cosmetic_id FROM "
+                         + CosmeticDatabase.GROUP_TABLE + " WHERE player_uuid=? AND group_key=?")) {
+                read.setString(1, player.toString());
+                read.setString(2, EXTRA_FOOT_SLOT);
+                try (ResultSet rs = read.executeQuery()) {
+                    if (!rs.next()) return null;
+                    observe(rs.getString(1));
+                    return rs.getString(2);
+                }
             }
         });
     }

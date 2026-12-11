@@ -22,6 +22,7 @@ final class CosmeticShop {
     private final YamlConfiguration config;
     private final NativeGadgets nativeMenu;
     private final GlobalCosmetics global;
+    private final ExtraTrailEquipment extraTrails;
     private final ShopPurchases purchases;
     private final YamlConfiguration messages;
     private final Map<String, YamlConfiguration> categories = new LinkedHashMap<>();
@@ -30,10 +31,11 @@ final class CosmeticShop {
     private final List<Integer> slots;
 
     CosmeticShop(GadgetsMenuAddon plugin, NativeGadgets nativeMenu, GlobalCosmetics global,
-                 ShopPurchases purchases, AddonSettings settings) {
+                 ExtraTrailEquipment extraTrails, ShopPurchases purchases, AddonSettings settings) {
         this.plugin = plugin;
         this.nativeMenu = nativeMenu;
         this.global = global;
+        this.extraTrails = extraTrails;
         this.purchases = purchases;
         this.config = settings.config;
         this.messages = settings.messages;
@@ -85,6 +87,13 @@ final class CosmeticShop {
                 if (index < 0 || placed.putIfAbsent(index, item) != null) inOrder.add(item);
             }
         }
+        if ("particles".equals(filter)) {
+            for (ExtraFootprints.Entry entry : extraTrails.entries()) {
+                ShopItem item = (menu, slot) -> extraTrails.setButton(menu, slot, player, entry);
+                long index = entry.shopIndex(slots.size());
+                if (index < 0 || placed.putIfAbsent(index, item) != null) inOrder.add(item);
+            }
+        }
         long index = 0;
         for (ShopItem item : inOrder) {
             while (placed.containsKey(index)) index++;
@@ -117,6 +126,7 @@ final class CosmeticShop {
         button(menu, intro, "reset", null, () -> {
             nativeMenu.reset(player);
             global.reset(player);
+            extraTrails.reset(player);
             GameMessages.send(messages, player, "cancel", "", "");
             menu.closeIfOpen(player);
         });
